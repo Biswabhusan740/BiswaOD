@@ -1,0 +1,10 @@
+{
+  "description": "Explore and shop authentic Odisha clothing and handicrafts while discovering regional traditions, artisan stories, curated collections, and heritage crafts.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
