@@ -3748,7 +3748,8 @@ odop-shop-by-budget odop-premium-background .section-content {
   .odop-sellers-grid,
   .odop-stories-grid,
   .odop-trust-strip-grid,
-  .odop-festival-grid {
+  .odop-festival-grid,
+  .odop-product-grid:not(.odop-plp-grid) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -3971,6 +3972,11 @@ odop-shop-by-budget odop-premium-background .section-content {
     padding: 4px 2px 14px;
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
+  }
+
+  .odop-product-grid > odop-product-card {
+    flex: 0 0 min(84vw, 340px);
+    scroll-snap-align: start;
   }
 
   .odop-festival-card {
@@ -4222,7 +4228,14 @@ odop-shop-by-budget odop-premium-background .section-content {
     font-size: 14px;
   }
 
-  .odop-product-grid {
-    grid-template-columns: 1fr;
+  .odop-product-grid:not(.odop-plp-grid) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-x: visible;
+    padding: 0;
+  }
+
+  .odop-product-grid:not(.odop-plp-grid) > odop-product-card {
+    flex: initial;
   }
 }
