@@ -1,0 +1,36 @@
+<section id="odop-mega-menu" class="odop-mega-menu" [attr.aria-label]="menu.title + ' navigation'">
+  <div class="odop-mega-menu-heading">
+    <h2>{{ menu.title }}</h2>
+    <a [routerLink]="menu.exploreHref" [fragment]="menu.exploreFragment ?? null" (click)="closed.emit()">
+      Explore All
+      <lucide-icon [img]="ChevronRight" [size]="16" aria-hidden="true" />
+    </a>
+  </div>
+  <div class="odop-mega-menu-content">
+    <div class="odop-mega-menu-columns">
+      @for (column of menu.columns; track column.title) {
+        <section>
+          <h3>{{ column.title }}</h3>
+          <ul>
+            @for (link of column.links; track link.label) {
+              <li><a [routerLink]="link.href" [fragment]="link.fragment ?? null" (click)="closed.emit()">{{ link.label }}</a></li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+    <a class="odop-mega-editorial" [routerLink]="menu.editorial.href" (click)="closed.emit()">
+      <img
+        [src]="menu.editorial.image.src"
+        [alt]="menu.editorial.image.alt"
+        [width]="menu.editorial.image.width"
+        [height]="menu.editorial.image.height"
+        loading="lazy"
+      />
+      <span class="odop-mega-editorial-copy">
+        <strong>{{ menu.editorial.title }}</strong>
+        <span>{{ menu.editorial.cta }} <lucide-icon [img]="ChevronRight" [size]="15" aria-hidden="true" /></span>
+      </span>
+    </a>
+  </div>
+</section>

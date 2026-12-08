@@ -1,0 +1,121 @@
+<ng-template #diamond>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <path d="M12 2 22 12 12 22 2 12Z M12 7 17 12 12 17 7 12Z M12 2v3m10 7h-3m-7 10v-3M2 12h3" />
+  </svg>
+</ng-template>
+
+<footer class="odop-footer">
+  <div class="odop-footer-stage">
+    <div class="odop-footer-top-fade" aria-hidden="true"></div>
+    <div class="odop-footer-grid">
+      <div class="odop-footer-heritage">
+        <div class="odop-footer-temple">
+          <img
+            [src]="templeImage"
+            alt="Shri Jagannath Temple, Puri, Odisha"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="odop-footer-brand-content">
+          <div class="odop-footer-brand">
+            <a routerLink="/" aria-label="ODOP Odisha home">
+              @if (wordmarkMissing()) {
+                <span class="odop-footer-brand-fallback" aria-hidden="true">ODOP <small>ODISHA</small></span>
+              } @else {
+                <img [src]="wordmark" alt="One District One Product Odisha" width="2491" height="1135" loading="lazy" (error)="wordmarkMissing.set(true)" />
+              }
+            </a>
+            <small class="odop-footer-brand-craft">Handloom · Handicraft · Heritage</small>
+          </div>
+          <div class="odop-footer-statement">
+            <h2>Rooted in Odisha,<br />Crafted for the World.</h2>
+            <span class="odop-footer-divider" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="odop-footer-nav" aria-label="Footer navigation">
+        @for (column of columns; track column.title; let index = $index) {
+          <section class="odop-footer-column">
+            <h2>
+              <span class="odop-footer-column-heading"><ng-container [ngTemplateOutlet]="diamond" />{{ column.title }}</span>
+              <button
+                class="odop-footer-accordion-toggle"
+                type="button"
+                [attr.aria-expanded]="expandedColumn() === index"
+                [attr.aria-controls]="'odop-footer-links-' + index"
+                (click)="toggleColumn(index)"
+              >
+                <span><ng-container [ngTemplateOutlet]="diamond" />{{ column.title }}</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="m3 6 5 5 5-5" />
+                </svg>
+              </button>
+            </h2>
+            <ul
+              [id]="'odop-footer-links-' + index"
+              [class.is-open]="expandedColumn() === index"
+            >
+              @for (item of column.links; track item.label) {
+                <li>
+                  @if (item.href; as href) {
+                    <a
+                      [routerLink]="href.startsWith('#') ? '/' : href"
+                      [fragment]="href.startsWith('#') ? href.slice(1) : null"
+                    >{{ item.label }}
+                      @if (item.arrow) {
+                        <svg class="odop-footer-chevron" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 2 5 6-5 6" /></svg>
+                      }
+                    </a>
+                  } @else {
+                    <button type="button" (click)="openInfo(item, $event)">{{ item.label }}</button>
+                  }
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </nav>
+
+      <div class="odop-footer-connect">
+        <h2><ng-container [ngTemplateOutlet]="diamond" />Stay in the Loop</h2>
+        <p>Get updates on new collections, artisan stories and exclusive offers.</p>
+        <form (submit)="signup($event, emailInput)">
+          <label class="sr-only" for="footer-subscribe-email">Email address</label>
+          <div class="odop-footer-subscribe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx=".7" /><path d="m3 6 9 7 9-7" /></svg>
+            <input #emailInput id="footer-subscribe-email" name="email" type="email" autocomplete="email" aria-describedby="footer-subscribe-status" placeholder="Email address" required (input)="signedUp.set(false)" />
+            <button type="submit">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6" /></svg></button>
+          </div>
+          <p id="footer-subscribe-status" role="status" [class.sr-only]="!signedUp()">{{ signedUp() ? 'Thanks for trying the form. This preview does not save your email or send updates.' : 'Preview only. No email is saved or sent.' }}</p>
+        </form>
+        <h2 class="odop-footer-social-title"><ng-container [ngTemplateOutlet]="diamond" />Connect With Us</h2>
+        <ul class="odop-footer-social">
+          @for (profile of social; track profile.label) {
+            <li>
+              <button type="button" [attr.aria-label]="profile.label" (click)="openSocialInfo(profile.label, $event)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  @if (profile.stroke; as stroke) { <path [attr.d]="stroke" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /> }
+                  @if (profile.fill; as fill) { <path [attr.d]="fill" fill="currentColor" fill-rule="evenodd" /> }
+                </svg>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+
+    </div>
+    <div class="odop-footer-weave" aria-hidden="true"></div>
+  </div>
+  <div class="odop-footer-legal">
+    <p>© {{ year }} ODOP Odisha. All rights reserved.</p>
+    <nav aria-label="Footer policies">
+      @for (policy of policies; track policy.label) {
+        <button type="button" (click)="openInfo(policy, $event)">{{ policy.label }}</button>
+      }
+    </nav>
+  </div>
+</footer>
+
+<odop-info-dialog #footerDialog headingId="footer-dialog-title" />

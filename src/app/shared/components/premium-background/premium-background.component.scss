@@ -1,0 +1,169 @@
+odop-premium-background {
+  display: block;
+}
+
+odop-premium-background .premium-background {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #fff8eb 0%,
+    #f4e4cb 25%,
+    #e7cba3 50%,
+    #d7b382 75%,
+    #f8e8cf 100%
+  );
+}
+
+odop-premium-background .silk-canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+odop-premium-background .ambient-light {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgb(255 255 255 / 0.85), transparent 45%),
+    radial-gradient(ellipse at 85% 65%, rgb(191 140 78 / 0.28), transparent 50%),
+    radial-gradient(ellipse at 45% 45%, #fff4df, transparent 65%);
+}
+
+odop-premium-background .silk-fold {
+  position: absolute;
+  width: 155%;
+  height: 85%;
+  border-radius: 50%;
+  background: linear-gradient(
+    175deg,
+    #fff9ee 0%,
+    #f8e9d2 18%,
+    #e6c59a 38%,
+    #bd905c 51%,
+    #dcb88b 58%,
+    #f4dfbd 72%,
+    #fff4e1 85%,
+    #e3c49b 100%
+  );
+  box-shadow:
+    inset 0 2px 3px #fff8ec,
+    inset 0 -20px 50px rgb(132 84 38 / 0.12),
+    0 18px 35px rgb(132 84 38 / 0.12);
+}
+
+odop-premium-background .silk-fold--one {
+  top: -64%;
+  left: -22%;
+  transform: rotate(-12deg);
+  opacity: 0.85;
+}
+
+odop-premium-background .silk-fold--two {
+  bottom: -55%;
+  left: -28%;
+  transform: rotate(-17deg);
+  opacity: 0.9;
+}
+
+odop-premium-background .silk-fold--three {
+  right: -35%;
+  bottom: -70%;
+  transform: rotate(12deg);
+  background: linear-gradient(
+    160deg,
+    #fff8eb 0%,
+    #f2d9b6 25%,
+    #c49a67 45%,
+    #ebcfa9 60%,
+    #fff2db 80%,
+    #d5ae7d 100%
+  );
+}
+
+odop-premium-background .silk-highlight {
+  position: absolute;
+  top: 5%;
+  left: -20%;
+  width: 140%;
+  height: 75%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(255 255 255 / 0.6) 0%,
+    rgb(255 249 237 / 0.2) 40%,
+    transparent 70%
+  );
+  transform: rotate(-15deg);
+}
+
+odop-premium-background .surface-texture {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+}
+
+odop-premium-background .section-content {
+  position: relative;
+  z-index: 1;
+}
+
+odop-premium-background .section-content {
+  padding-block: 64px;
+}
+
+odop-premium-background .is-animated .silk-highlight {
+  animation: odop-silk-light 18s ease-in-out infinite alternate;
+}
+
+odop-premium-background .is-animated .silk-fold--two {
+  animation: odop-silk-flow 24s ease-in-out infinite alternate;
+}
+
+@keyframes odop-silk-light {
+  from {
+    transform: translateX(-4%) rotate(-15deg);
+  }
+
+  to {
+    transform: translateX(4%) rotate(-12deg);
+  }
+}
+
+@keyframes odop-silk-flow {
+  from {
+    transform: translateY(0) rotate(-17deg);
+  }
+
+  to {
+    transform: translateY(-2%) rotate(-15deg);
+  }
+}
+
+@media (max-width: 768px) {
+  odop-premium-background .section-content {
+    padding-block: 48px;
+  }
+
+  odop-premium-background .silk-fold {
+    width: 220%;
+  }
+}
+
+@media (max-width: 480px) {
+  odop-premium-background .section-content {
+    padding-block: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  odop-premium-background .is-animated .silk-fold,
+  odop-premium-background .is-animated .silk-highlight {
+    animation: none;
+  }
+}

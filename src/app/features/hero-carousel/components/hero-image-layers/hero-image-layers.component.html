@@ -1,0 +1,34 @@
+<div class="hero-layers" [style.--slide-bg]="slide.backgroundColor">
+  <div class="hero-layer-bg" aria-hidden="true">
+    <div class="hero-arc"></div>
+  </div>
+
+  @if (slide.layout === 'composite-campaign') {
+    <div class="hero-layer-composite">
+      <img
+        [src]="slide.primaryModelImage.src"
+        [alt]="slide.primaryModelImage.alt"
+        [attr.fetchpriority]="isFirst ? 'high' : null"
+      />
+    </div>
+  } @else {
+    <div class="hero-layer-display" aria-hidden="true">
+      <span class="hero-display-word">{{ slide.displayTitle }}</span>
+    </div>
+
+    <div class="hero-layer-subject">
+      <img
+        [src]="slide.primaryModelImage.src"
+        [alt]="slide.primaryModelImage.alt"
+        loading="lazy"
+      />
+      <div class="hero-subject-vignette" aria-hidden="true"></div>
+    </div>
+
+    @if (slide.decorativeImage; as fabric) {
+      <div class="hero-layer-fabric" aria-hidden="true">
+        <img [src]="fabric.src" alt="" loading="lazy" />
+      </div>
+    }
+  }
+</div>

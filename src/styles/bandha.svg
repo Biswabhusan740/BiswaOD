@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="80" viewBox="0 0 104 80">
+  <defs>
+    <g id="bandha" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M-24 0h4v-4h4v-4h4v-4h4v-4h4v-4h8v4h4v4h4v4h4v4h4v4h4v4h-4v4h-4v4h-4v4H8v4H4v4h-8v-4h-4v-4h-4v-4h-4V8h-4V4h-4Z"/>
+      <path d="M-13 2h4v-4h4v-4h3v-4h4v4h3v4h4v4h4v2H9v4H5v4H2v4h-4v-4h-3V8h-4V4h-4Z"/>
+      <path d="M-2 1h4v4h-4z" fill="currentColor"/>
+    </g>
+  </defs>
+  <g color="#9e5e42" opacity=".45">
+    <use href="#bandha" x="26" y="16"/>
+    <use href="#bandha" x="78" y="56"/>
+    <path d="M0 52h3v8H0m49-48h6v8h-6zm52 40h3v8h-3z" fill="currentColor" opacity=".7"/>
+  </g>
+</svg>

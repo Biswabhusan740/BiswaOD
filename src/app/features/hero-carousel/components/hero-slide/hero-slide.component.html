@@ -1,0 +1,14 @@
+<article
+  class="hero-slide-shell"
+  role="group"
+  aria-roledescription="slide"
+  [attr.aria-label]="slide.indexLabel + ' of ' + total + ': ' + slide.chapterLabel"
+  [attr.aria-hidden]="!active"
+  [class.is-active]="active"
+>
+  <odop-hero-image-layers [slide]="slide" [isFirst]="isFirst" />
+
+  <div class="hero-stage-container">
+    <odop-hero-content [slide]="slide" />
+  </div>
+</article>

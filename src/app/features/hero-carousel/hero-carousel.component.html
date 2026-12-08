@@ -1,0 +1,165 @@
+<div class="hero-card-wrapper">
+  <section
+    #heroRoot
+    class="hero-section"
+    aria-label="ODOP Odisha heritage campaign carousel"
+    aria-roledescription="carousel"
+    (keydown)="onKey($event)"
+    (mouseenter)="hovered.set(true)"
+    (mouseleave)="hovered.set(false)"
+    (touchstart)="beginSwipe($event)"
+    (touchend)="endSwipe($event)"
+    (touchcancel)="cancelSwipe()"
+  >
+    <h1 class="sr-only">ODOP Odisha — The Living Heritage of Odisha</h1>
+
+    <div class="hero-slider-viewport">
+      <div #sliderTrack class="hero-slider-track">
+        <!-- Slide 01: Sambalpuri Sarees (Layered Models + Masked Typography + SVG Glossy Background) -->
+        <article
+          class="hero-slide-item"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="1 of 5: Sambalpuri Sarees"
+          [attr.aria-hidden]="activeIndex() !== 0"
+        >
+          <div class="hero-background" aria-hidden="true">
+            <div class="ambient-light"></div>
+            <div class="top-light"></div>
+
+            <svg class="hero-curves" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="curveGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#350305" />
+                  <stop offset="45%" stop-color="#92180B" />
+                  <stop offset="100%" stop-color="#480406" />
+                </linearGradient>
+                <linearGradient id="goldEdge">
+                  <stop offset="0%" stop-color="#A72A08" stop-opacity="0" />
+                  <stop offset="45%" stop-color="#FF8B32" />
+                  <stop offset="60%" stop-color="#FFE1A1" />
+                  <stop offset="100%" stop-color="#C32B08" stop-opacity="0" />
+                </linearGradient>
+                <filter id="softGlow">
+                  <feGaussianBlur stdDeviation="9" />
+                </filter>
+              </defs>
+              <path d="M 340 1080 C 450 700, 900 340, 1580 310 L 1920 70 L 1920 1080 Z" fill="url(#curveGradient)" />
+              <path d="M 340 1080 C 450 700, 900 340, 1580 310" fill="none" stroke="url(#goldEdge)" stroke-width="16" filter="url(#softGlow)" />
+              <path d="M 340 1080 C 450 700, 900 340, 1580 310" fill="none" stroke="url(#goldEdge)" stroke-width="2" />
+              <path d="M 800 1080 Q 1250 570, 1920 70 L 1920 1080 Z" fill="#350305" fill-opacity="0.85" />
+              <path d="M 800 1080 Q 1250 570, 1920 70" fill="none" stroke="url(#goldEdge)" stroke-width="2" />
+            </svg>
+
+            <img class="heritage-art" src="/images/hero/odisha-heritage.webp" alt="" width="1024" height="341" fetchpriority="high" />
+            <div class="golden-baseline"></div>
+            <div class="hero-vignette"></div>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-display-stack" data-gsap="display" aria-hidden="true">
+              <span class="hero-display-main">SAREES</span>
+            </div>
+
+            <div class="hero-model-secondary" data-gsap="secondary-model">
+              <img
+                src="/images/hero/secondary-model.webp"
+                alt="Full-length standing model in a black and crimson Sambalpuri ikat saree"
+                width="768"
+                height="1024"
+                fetchpriority="high"
+              />
+            </div>
+
+            <div class="hero-model-primary" data-gsap="primary-model">
+              <img
+                src="/images/hero/primary-model.webp"
+                alt="Seated model in a carved armchair draped in a Sambalpuri ikat saree"
+                width="768"
+                height="1024"
+                fetchpriority="high"
+              />
+            </div>
+
+            <div class="hero-content-grid">
+              <div class="hero-editorial-copy" data-gsap="copy">
+                <h2 class="hero-headline">
+                  Every Thread<br />
+                  Tells a <em>Story.</em>
+                </h2>
+                <p class="hero-description">
+                  Discover the timeless beauty of Odisha’s handwoven traditions, crafted with care and celebrated across generations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slides 02–05: Campaign Slides -->
+        @for (slide of secondarySlides; track slide.id; let i = $index) {
+          <article
+            class="hero-slide-item hero-campaign-slide"
+            [class.is-light-editorial]="slide.isLightEditorial"
+            role="group"
+            aria-roledescription="slide"
+            [attr.aria-label]="(i + 2) + ' of 5: ' + slide.campaign"
+            [attr.aria-hidden]="activeIndex() !== i + 1"
+          >
+            <div class="hero-campaign-bg" aria-hidden="true">
+              <img [src]="slide.image" [alt]="slide.alt" loading="lazy" />
+              <div class="hero-campaign-scrim"></div>
+            </div>
+
+            @if (!slide.isLightEditorial) {
+              <div class="hero-display-stack is-campaign" aria-hidden="true">
+                <span class="hero-display-main">{{ slide.displayWord }}</span>
+              </div>
+            }
+
+            <div class="hero-content-grid">
+              <div class="hero-editorial-copy">
+                @if (slide.isLightEditorial) {
+                  <svg class="hero-lotus-ornament" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <path d="M32 4c4 7 4 15 0 22-4-7-4-15 0-22Zm0 22c-6-4-12-9-13-17 6 2 10 8 13 17Zm0 0c6-4 12-9 13-17-6 2-10 8-13 17Zm-13 0c-6-1-11-4-14-10 6 0 11 4 14 10Zm26 0c6-1 11-4 14-10-6 0-11 4-14 10Z" />
+                  </svg>
+                }
+                <h2 class="hero-headline">
+                  {{ slide.headline }}<br />
+                  <em>{{ slide.accent }}</em>
+                </h2>
+                @if (slide.scriptSubtitle) {
+                  <p class="hero-script-subtitle">{{ slide.scriptSubtitle }}</p>
+                }
+                <p class="hero-description">{{ slide.description }}</p>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+
+    <!-- Restrained Carousel Controls -->
+    <div class="hero-card-controls" role="group" aria-label="Hero slide controls">
+      <div class="hero-dots">
+        @for (idx of [0, 1, 2, 3, 4]; track idx) {
+          <button
+            type="button"
+            class="hero-dot"
+            [class.is-active]="activeIndex() === idx"
+            [attr.aria-label]="'Show slide ' + (idx + 1)"
+            [attr.aria-current]="activeIndex() === idx ? 'true' : null"
+            (click)="goTo(idx)"
+          ></button>
+        }
+      </div>
+      <div class="hero-arrows">
+        <button type="button" class="hero-arrow-btn" aria-label="Previous slide" (click)="step(-1)">
+          <lucide-icon [img]="ChevronLeft" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
+        </button>
+        <button type="button" class="hero-arrow-btn" aria-label="Next slide" (click)="step(1)">
+          <lucide-icon [img]="ChevronRight" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

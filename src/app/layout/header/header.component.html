@@ -1,0 +1,174 @@
+<header id="top" class="odop-navbar" (keydown.escape)="closeNavigation()">
+  <div class="odop-utility-bar">
+    <div class="odop-container odop-utility-inner">
+      <p>Rooted in Odisha. Crafted for the World.</p>
+      <div class="odop-utility-actions">
+        <button type="button" (click)="openInfo('Language', languageDetail, $event)">
+          English
+          <lucide-icon [img]="ChevronDown" [size]="13" aria-hidden="true" />
+        </button>
+        <button type="button" (click)="openInfo('Help', helpDetail, $event)">Help</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="odop-container odop-navbar-inner">
+    <div class="odop-navbar-brand">
+      <a class="odop-navbar-logo" routerLink="/" aria-label="ODOP Odisha — Back to landing page" (click)="closeNavigation()">
+        <img src="/images/odop-logo.svg" alt="ODOP Odisha" width="2491" height="1135" />
+      </a>
+      <img
+        class="odop-navbar-state-emblem"
+        src="/images/heritage/odisha-state-emblem.png"
+        alt="Odisha state emblem"
+        width="400"
+        height="400"
+        decoding="async"
+      />
+    </div>
+
+    <div class="odop-search-wrap" (keydown.escape)="searchQuery.set('')">
+      <div class="odop-search-box">
+        <lucide-icon class="odop-search-icon" [img]="Search" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
+        <label class="sr-only" for="odop-global-search">Search</label>
+        <input
+          id="odop-global-search"
+          type="search"
+          placeholder="Search sarees, crafts and more..."
+          [value]="searchQuery()"
+          (input)="onSearch($event)"
+        />
+      </div>
+
+      @if (searchResults().length > 0) {
+        <div class="odop-search-dropdown" role="listbox" aria-label="Search suggestions">
+          @for (item of searchResults(); track item.label) {
+            <a [routerLink]="item.href" [fragment]="item.fragment ?? null" (click)="searchQuery.set(''); closeNavigation()">
+              <span>{{ item.label }}</span>
+              <small>{{ item.category }}</small>
+            </a>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="odop-navbar-actions">
+      <a class="odop-seller-cta-top" routerLink="/become-a-seller">Become a Seller</a>
+      <div class="odop-account-menu-anchor">
+        <button
+          type="button"
+          class="odop-nav-action odop-account-trigger"
+          [attr.aria-expanded]="accountMenuOpen()"
+          aria-controls="odop-account-menu"
+          (click)="toggleAccountMenu()"
+        >
+          <lucide-icon [img]="User" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
+          <span>Account</span>
+          <lucide-icon [img]="ChevronDown" [size]="13" aria-hidden="true" />
+        </button>
+        @if (accountMenuOpen()) {
+          <div class="odop-account-dropdown" id="odop-account-menu" aria-label="Account options">
+            <div class="odop-account-welcome">
+              <span>New customer?</span>
+              <button
+                type="button"
+                (click)="openInfo('Customer Sign Up', 'Customer account registration is not available in this preview yet.', $event)"
+              >
+                Sign Up
+              </button>
+            </div>
+            <div class="odop-account-links">
+              <button type="button" (click)="openInfo('My Profile', accountDetail, $event)">
+                <lucide-icon [img]="User" [size]="19" aria-hidden="true" />
+                <span>My Profile</span>
+              </button>
+              <button
+                type="button"
+                (click)="openInfo('ODOP Heritage Circle', 'Membership and artisan-community benefits are not available in this preview yet.', $event)"
+              >
+                <lucide-icon [img]="Star" [size]="19" aria-hidden="true" />
+                <span>ODOP Heritage Circle</span>
+              </button>
+              <button
+                type="button"
+                (click)="openInfo('Orders', 'Order history will be available when customer accounts and checkout are connected.', $event)"
+              >
+                <lucide-icon [img]="Package" [size]="19" aria-hidden="true" />
+                <span>Orders</span>
+              </button>
+              <button type="button" (click)="openInfo('Wishlist', wishlistDetail, $event)">
+                <lucide-icon [img]="Heart" [size]="19" aria-hidden="true" />
+                <span>Wishlist</span>
+              </button>
+              <a routerLink="/become-a-seller" (click)="closeNavigation()">
+                <lucide-icon [img]="Store" [size]="19" aria-hidden="true" />
+                <span>Become a Seller</span>
+              </a>
+              <button
+                type="button"
+                (click)="openInfo('Rewards', 'ODOP rewards are not available in this preview yet.', $event)"
+              >
+                <lucide-icon [img]="Star" [size]="19" aria-hidden="true" />
+                <span>Rewards</span>
+              </button>
+              <button
+                type="button"
+                (click)="openInfo('Gift Cards', 'Gift cards are not available in this preview yet.', $event)"
+              >
+                <lucide-icon [img]="Gift" [size]="19" aria-hidden="true" />
+                <span>Gift Cards</span>
+              </button>
+              <button
+                type="button"
+                (click)="openInfo('Notification Preferences', 'Notification settings will be available when customer accounts are connected.', $event)"
+              >
+                <lucide-icon [img]="Bell" [size]="19" aria-hidden="true" />
+                <span>Notification Preferences</span>
+              </button>
+              <button
+                type="button"
+                (click)="openInfo('24x7 Customer Care', '24x7 customer care is not connected in this preview. Support details will be added before launch.', $event)"
+              >
+                <lucide-icon [img]="Headset" [size]="19" aria-hidden="true" />
+                <span>24x7 Customer Care</span>
+              </button>
+              <button
+                type="button"
+                (click)="openInfo('Advertise', 'Advertising partnerships are not available in this preview. Craft sellers can learn about onboarding through Become a Seller.', $event)"
+              >
+                <lucide-icon [img]="Megaphone" [size]="19" aria-hidden="true" />
+                <span>Advertise</span>
+              </button>
+              <button
+                type="button"
+                (click)="openInfo('Download App', 'The ODOP mobile app is not available yet.', $event)"
+              >
+                <lucide-icon [img]="Download" [size]="19" aria-hidden="true" />
+                <span>Download App</span>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+      <button type="button" class="odop-nav-action" (click)="openInfo('Wishlist', wishlistDetail, $event)">
+        <lucide-icon [img]="Heart" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
+        <span>Wishlist</span>
+      </button>
+      <button type="button" class="odop-nav-action" (click)="openInfo('Shopping Bag', bagDetail, $event)">
+        <lucide-icon [img]="ShoppingCart" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
+        <span>Bag</span>
+      </button>
+    </div>
+  </div>
+
+  <odop-category-navigation
+    [activeMegaMenu]="activeMegaMenu()"
+    [mobileNavOpen]="mobileNavOpen()"
+    [activeMenu]="activeMenu()"
+    (menuToggled)="toggleMegaMenu($event)"
+    (mobileNavToggled)="toggleMobileNavigation()"
+    (navigationClosed)="closeNavigation()"
+  />
+</header>
+
+<odop-info-dialog #navDialog headingId="navbar-dialog-title" />

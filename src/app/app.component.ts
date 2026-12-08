@@ -1,0 +1,11 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core'
+import { RouterOutlet } from '@angular/router'
+import template from './app.component.html?raw'
+
+@Component({
+  selector: 'odop-root',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterOutlet],
+  template,
+})
+export class AppComponent {}
