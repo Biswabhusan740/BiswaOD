@@ -5,9 +5,45 @@ import { ActivatedRoute, RouterLink } from '@angular/router'
 import { ArrowRight, LucideAngularModule, Star } from 'lucide-angular'
 import { BEST_SELLER_PRODUCTS, MENS_WEAR_PRODUCTS, NEW_ARRIVAL_PRODUCTS } from '../../core/data/home.data'
 import type { Product } from '../../core/models/home.model'
+import { PLP_CATALOG } from '../product-listing/services/plp-catalog.data'
+import type { PlpProduct } from '../product-listing/models/plp.model'
 import { RecentlyViewedService } from '../../shared/services/recently-viewed.service'
 
 const CATALOG = [...BEST_SELLER_PRODUCTS, ...NEW_ARRIVAL_PRODUCTS, ...MENS_WEAR_PRODUCTS]
+
+type ProductDetailItem = Omit<Product, 'category' | 'image'> & {
+  category: string
+  image: { src: string; alt: string; width?: number; height?: number }
+}
+
+function toProductDetailItem(item: PlpProduct): ProductDetailItem {
+  return {
+    id: item.id,
+    title: item.title,
+    category: item.category,
+    district: item.district,
+    sellerName: item.sellerName,
+    price: item.price,
+    originalPrice: item.originalPrice,
+    discountPercent: item.discountPercent,
+    rating: item.rating,
+    reviewCount: item.reviewCount,
+    inStock: item.inStock,
+    isNew: item.isNew,
+    giVerified: item.giVerified,
+    previewOnly: item.previewOnly,
+    tags: item.tags,
+    facets: {
+      ...(item.craft ? { technique: item.craft } : {}),
+      ...((item.material ?? item.fabric) ? { material: item.material ?? item.fabric } : {}),
+      ...(item.colour ? { colour: item.colour } : {}),
+      ...(item.pattern ? { pattern: item.pattern } : {}),
+      ...(item.occasion ? { occasion: item.occasion } : {}),
+    },
+    image: { src: item.image, alt: item.imageAlt },
+    description: item.description,
+  }
+}
 
 @Component({
   selector: 'odop-product-detail-page',
@@ -18,7 +54,7 @@ const CATALOG = [...BEST_SELLER_PRODUCTS, ...NEW_ARRIVAL_PRODUCTS, ...MENS_WEAR_
       @if (product(); as item) {
         <nav class="odop-breadcrumbs" aria-label="Breadcrumb">
           <a routerLink="/">Home</a><span aria-hidden="true">/</span>
-          <a [routerLink]="['/shop', item.category]">{{ item.category === 'clothing' ? 'Clothing' : 'Handicrafts' }}</a>
+          <a [routerLink]="['/shop', item.category]">{{ categoryLabel(item.category) }}</a>
           <span aria-hidden="true">/</span><span>{{ item.title }}</span>
         </nav>
 
@@ -77,28 +113,44 @@ const CATALOG = [...BEST_SELLER_PRODUCTS, ...NEW_ARRIVAL_PRODUCTS, ...MENS_WEAR_
 export class ProductDetailPageComponent {
   private readonly route = inject(ActivatedRoute)
   private readonly recentlyViewed = inject(RecentlyViewedService)
-  readonly product = signal<Product | undefined>(undefined)
+  readonly product = signal<ProductDetailItem | undefined>(undefined)
   readonly added = signal(false)
   readonly Star = Star
   readonly ArrowRight = ArrowRight
 
   constructor() {
     this.route.paramMap.pipe(takeUntilDestroyed()).subscribe(params => {
-      const product = CATALOG.find(item => item.id === params.get('slug'))
+      const slug = params.get('slug')
+      const catalogProduct = CATALOG.find(item => item.id === slug)
+      const listingProduct = PLP_CATALOG.find(item => item.slug === slug)
+      const product = catalogProduct ?? (listingProduct ? toProductDetailItem(listingProduct) : undefined)
       this.product.set(product)
-      if (product) this.recentlyViewed.record(product.id)
+      if (catalogProduct) this.recentlyViewed.record(catalogProduct.id)
       this.added.set(false)
     })
   }
 
-  attributes(item: Product): [string, string][] {
+  categoryLabel(category: string): string {
+    switch (category) {
+      case 'clothing':
+        return 'Clothing'
+      case 'handicrafts':
+        return 'Handicrafts'
+      case 'jewellery':
+        return 'Jewellery'
+      default:
+        return 'Home & Living'
+    }
+  }
+
+  attributes(item: ProductDetailItem): [string, string][] {
     return Object.entries(item.facets ?? {}).map(([key, value]) => [
       key.replace(/([A-Z])/g, ' $1').replace(/^./, char => char.toUpperCase()),
       value,
     ])
   }
 
-  addToBag(item: Product): void {
+  addToBag(item: ProductDetailItem): void {
     if (item.inStock) this.added.set(true)
   }
 }

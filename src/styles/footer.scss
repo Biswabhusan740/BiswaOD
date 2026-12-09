@@ -13,9 +13,13 @@ odop-footer {
   --footer-gutter: clamp(32px, 3vw, 64px);
   --footer-weave: 26px;
   color: var(--footer-cream);
-  background:
-    radial-gradient(ellipse at 30% 10%, rgb(128 24 28 / 0.35), transparent 65%),
-    linear-gradient(135deg, var(--footer-primary) 0%, var(--footer-deep) 50%, var(--footer-dark) 100%);
+  background: linear-gradient(
+    180deg,
+    #521014 0%,
+    #38090C 38%,
+    #220406 72%,
+    #140203 100%
+  );
   font-family: var(--sans, Arial, sans-serif);
   font-size: 13px;
   line-height: 1.6;
@@ -38,6 +42,39 @@ odop-footer {
   pointer-events: none;
 }
 
+.odop-footer-floral-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0.10;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 10%,
+    rgb(0 0 0 / 0.65) 25%,
+    rgb(0 0 0 / 0.25) 40%,
+    transparent 60%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 10%,
+    rgb(0 0 0 / 0.65) 25%,
+    rgb(0 0 0 / 0.25) 40%,
+    transparent 60%
+  );
+}
+
+.odop-footer-floral-motif {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
 .odop-footer-grid {
   position: relative;
   z-index: 3;
@@ -52,9 +89,9 @@ odop-footer {
   gap: 0 clamp(32px, 1.8vw, 36px);
   align-items: stretch;
   width: 100%;
-  max-width: 1920px;
+  max-width: 100%;
   margin-inline: auto;
-  padding-inline: var(--footer-gutter);
+  padding-inline: var(--page-gutter);
   box-sizing: border-box;
 }
 
@@ -82,6 +119,7 @@ odop-footer {
   height: 100%;
   object-fit: contain;
   object-position: right bottom;
+  opacity: 0.82;
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0%,
@@ -117,7 +155,7 @@ odop-footer {
 
 .odop-footer-brand a {
   display: block;
-  width: clamp(200px, 13vw, 220px);
+  width: var(--odop-logo-width);
   max-width: 100%;
 }
 
@@ -181,7 +219,7 @@ odop-footer {
 .odop-footer-column,
 .odop-footer-connect {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   min-width: 0;
   padding-top: 64px;
 }
@@ -390,7 +428,7 @@ odop-footer {
 
 .odop-footer-weave {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   flex: 0 0 var(--footer-weave);
   width: 100%;
   height: var(--footer-weave);
@@ -405,7 +443,7 @@ odop-footer {
   align-items: center;
   gap: 8px 24px;
   min-height: 60px;
-  padding-inline: max(var(--footer-gutter), calc((100vw - 1920px) / 2 + var(--footer-gutter)));
+  padding-inline: var(--page-gutter);
   color: var(--footer-secondary);
   background: transparent;
   font-size: 12px;
@@ -451,6 +489,12 @@ odop-footer {
   }
 }
 
+@media (min-width: 1280px) {
+  .odop-footer-temple {
+    transform: translateX(-30%);
+  }
+}
+
 @media (min-width: 1280px) and (max-width: 1439px) {
   .odop-footer-subscribe > svg {
     display: none;
@@ -466,7 +510,40 @@ odop-footer {
     min-height: 460px;
   }
 
-  .odop-footer-grid {
+  .odop-footer-floral-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0.10;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 10%,
+    rgb(0 0 0 / 0.65) 25%,
+    rgb(0 0 0 / 0.25) 40%,
+    transparent 60%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 10%,
+    rgb(0 0 0 / 0.65) 25%,
+    rgb(0 0 0 / 0.25) 40%,
+    transparent 60%
+  );
+}
+
+.odop-footer-floral-motif {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.odop-footer-grid {
     grid-template-rows: minmax(434px, auto);
     gap: 0 32px;
   }
@@ -506,7 +583,40 @@ odop-footer {
     min-height: 0;
   }
 
-  .odop-footer-grid {
+  .odop-footer-floral-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0.10;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 10%,
+    rgb(0 0 0 / 0.65) 25%,
+    rgb(0 0 0 / 0.25) 40%,
+    transparent 60%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 10%,
+    rgb(0 0 0 / 0.65) 25%,
+    rgb(0 0 0 / 0.25) 40%,
+    transparent 60%
+  );
+}
+
+.odop-footer-floral-motif {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.odop-footer-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-rows: auto;
     gap: 32px 20px;
@@ -570,7 +680,40 @@ odop-footer {
     min-height: 0;
   }
 
-  .odop-footer-grid {
+  .odop-footer-floral-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0.10;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 10%,
+    rgb(0 0 0 / 0.65) 25%,
+    rgb(0 0 0 / 0.25) 40%,
+    transparent 60%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 10%,
+    rgb(0 0 0 / 0.65) 25%,
+    rgb(0 0 0 / 0.25) 40%,
+    transparent 60%
+  );
+}
+
+.odop-footer-floral-motif {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.odop-footer-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
     gap: 0;

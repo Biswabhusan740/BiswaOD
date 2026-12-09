@@ -1,29 +1,25 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core'
-import { RouterLink } from '@angular/router'
-import { ChevronDown, LucideAngularModule, X } from 'lucide-angular'
-import type { MegaMenuData, MegaMenuKey } from '../../core/data/taxonomy.data'
-import { MegaMenuComponent } from './mega-menu.component'
+import { ChangeDetectionStrategy, Component, ElementRef, ViewChild, inject } from '@angular/core'
+import { RouterLink, RouterLinkActive } from '@angular/router'
+import { LucideAngularModule, Menu } from 'lucide-angular'
+import { PRIMARY_NAV_ITEMS } from '../../core/data/navigation.data'
+import { NavigationStateService } from '../../core/services/navigation-state.service'
+import { NavigationDrawerComponent } from './navigation-drawer.component'
 import template from './category-navigation.component.html?raw'
 
 @Component({
   selector: 'odop-category-navigation',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LucideAngularModule, MegaMenuComponent, RouterLink],
+  imports: [LucideAngularModule, NavigationDrawerComponent, RouterLink, RouterLinkActive],
   template,
 })
 export class CategoryNavigationComponent {
-  @Input() activeMegaMenu: MegaMenuKey | null = null
-  @Input() mobileNavOpen = false
-  @Input() activeMenu: MegaMenuData | null = null
+  readonly navState = inject(NavigationStateService)
+  readonly Menu = Menu
+  readonly primaryNavItems = PRIMARY_NAV_ITEMS
 
-  @Output() menuToggled = new EventEmitter<MegaMenuKey>()
-  @Output() mobileNavToggled = new EventEmitter<void>()
-  @Output() navigationClosed = new EventEmitter<void>()
+  @ViewChild('allTrigger') private allTrigger?: ElementRef<HTMLButtonElement>
 
-  readonly ChevronDown = ChevronDown
-  readonly X = X
-
-  toggleMenu(key: MegaMenuKey): void {
-    this.menuToggled.emit(key)
+  toggleDrawer(): void {
+    this.navState.toggleDrawer(this.allTrigger?.nativeElement)
   }
 }

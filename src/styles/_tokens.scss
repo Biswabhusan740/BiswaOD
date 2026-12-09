@@ -11,6 +11,8 @@
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Inter', system-ui, sans-serif;
   --gutter: clamp(20px, 6.6vw, 105px);
+  --page-gutter: clamp(16px, 2.2vw, 32px);
+  --odop-logo-width: clamp(112px, 10.5vw, 160px);
   --page: 1440px;
   --section: clamp(62px, 7vw, 108px);
   --speed: 280ms;

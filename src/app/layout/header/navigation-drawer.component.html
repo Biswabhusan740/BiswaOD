@@ -1,0 +1,171 @@
+@if (navState.drawerOpen()) {
+  <div
+    class="odop-drawer-backdrop"
+    aria-hidden="true"
+    (click)="close()"
+  ></div>
+
+  <aside
+    #drawerPanel
+    id="odop-nav-drawer"
+    class="odop-nav-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Explore ODOP navigation menu"
+  >
+    <header class="odop-drawer-header">
+      <h2 class="odop-drawer-title">Explore ODOP</h2>
+
+      <button
+        #closeBtn
+        type="button"
+        class="odop-drawer-close"
+        aria-label="Close navigation menu"
+        (click)="close()"
+      >
+        <lucide-icon [img]="X" [size]="20" aria-hidden="true" />
+      </button>
+    </header>
+
+    <div class="odop-drawer-scroll">
+      <nav class="odop-drawer-nav" aria-label="Main menu">
+        <section class="odop-drawer-section">
+          <h3 class="odop-drawer-heading">Discover</h3>
+          <ul class="odop-drawer-list">
+            @if (priorityCampaign; as campaign) {
+              <li>
+                <a
+                  class="odop-drawer-link odop-drawer-priority-link"
+                  [routerLink]="campaign.route"
+                  [queryParams]="campaign.queryParams"
+                  (click)="close()"
+                >
+                  <span>{{ campaign.label }}</span>
+                  @if (campaign.badgeLabel) {
+                    <span class="odop-drawer-label">{{ campaign.badgeLabel }}</span>
+                  }
+                </a>
+              </li>
+            }
+            @for (item of discoverItems; track item.label) {
+              <li>
+                <a
+                  class="odop-drawer-link odop-drawer-discover-link"
+                  [routerLink]="item.route"
+                  [queryParams]="item.queryParams"
+                  (click)="close()"
+                >
+                  <span>{{ item.label }}</span>
+                  @if (item.badgeLabel) {
+                    <span class="odop-drawer-label">{{ item.badgeLabel }}</span>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="odop-drawer-section">
+          <h3 class="odop-drawer-heading">Shop by Category</h3>
+          <ul class="odop-drawer-list">
+            @for (cat of categories; track cat.id) {
+              <li>
+                <button
+                  type="button"
+                  class="odop-drawer-link odop-drawer-accordion-trigger"
+                  [attr.aria-expanded]="expandedCategoryId() === cat.id"
+                  [attr.aria-controls]="'odop-drawer-sub-' + cat.id"
+                  (click)="toggleCategory(cat.id)"
+                >
+                  <span>{{ cat.label }}</span>
+                  <lucide-icon
+                    [img]="expandedCategoryId() === cat.id ? Minus : Plus"
+                    [size]="18"
+                    aria-hidden="true"
+                  />
+                </button>
+
+                <div
+                  [id]="'odop-drawer-sub-' + cat.id"
+                  class="odop-drawer-sublist-wrap"
+                  [class.is-open]="expandedCategoryId() === cat.id"
+                  [attr.aria-hidden]="expandedCategoryId() !== cat.id"
+                >
+                  <ul class="odop-drawer-sublist">
+                    @for (sub of cat.subcategories; track sub.label) {
+                      <li>
+                        <a
+                          class="odop-drawer-sublink"
+                          [routerLink]="sub.route"
+                          [queryParams]="sub.queryParams"
+                          [attr.tabindex]="expandedCategoryId() === cat.id ? null : -1"
+                          (click)="close()"
+                        >
+                          {{ sub.label }}
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="odop-drawer-section">
+          <h3 class="odop-drawer-heading">Experience Odisha</h3>
+          <ul class="odop-drawer-list">
+            @for (item of experienceOdishaItems; track item.label) {
+              <li>
+                <a
+                  class="odop-drawer-link"
+                  [routerLink]="item.route"
+                  [queryParams]="item.queryParams"
+                  (click)="close()"
+                >
+                  <span>{{ item.label }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="odop-drawer-section">
+          <h3 class="odop-drawer-heading">Offers &amp; Savings</h3>
+          <ul class="odop-drawer-list">
+            @for (item of offersItems; track item.label) {
+              <li>
+                <a
+                  class="odop-drawer-link"
+                  [routerLink]="item.route"
+                  [queryParams]="item.queryParams"
+                  (click)="close()"
+                >
+                  <span>{{ item.label }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="odop-drawer-section">
+          <h3 class="odop-drawer-heading">Help &amp; Support</h3>
+          <ul class="odop-drawer-list">
+            @for (item of helpItems; track item.label) {
+              <li>
+                <a
+                  class="odop-drawer-link"
+                  [routerLink]="item.route"
+                  [queryParams]="item.queryParams"
+                  (click)="close()"
+                >
+                  <span>{{ item.label }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      </nav>
+    </div>
+  </aside>
+}

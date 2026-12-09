@@ -161,14 +161,7 @@
     </div>
   </div>
 
-  <odop-category-navigation
-    [activeMegaMenu]="activeMegaMenu()"
-    [mobileNavOpen]="mobileNavOpen()"
-    [activeMenu]="activeMenu()"
-    (menuToggled)="toggleMegaMenu($event)"
-    (mobileNavToggled)="toggleMobileNavigation()"
-    (navigationClosed)="closeNavigation()"
-  />
+  <odop-category-navigation />
 </header>
 
 <odop-info-dialog #navDialog headingId="navbar-dialog-title" />

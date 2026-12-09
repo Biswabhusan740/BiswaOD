@@ -16,6 +16,7 @@ import { SambalpuriEditorialComponent } from './sections/sambalpuri-editorial/sa
 import { SellerCtaComponent } from './sections/seller-cta/seller-cta.component'
 import { ShopByBudgetComponent } from './sections/shop-by-budget/shop-by-budget.component'
 import { TestimonialsComponent } from './sections/testimonials/testimonials.component'
+import { TrustStripComponent } from './sections/trust-strip/trust-strip.component'
 import { VisualCategoryNavigationComponent } from './sections/visual-category-navigation/visual-category-navigation.component'
 import template from './home-page.component.html?raw'
 
@@ -39,6 +40,7 @@ import template from './home-page.component.html?raw'
     SellerCtaComponent,
     ShopByBudgetComponent,
     TestimonialsComponent,
+    TrustStripComponent,
     VisualCategoryNavigationComponent,
   ],
   template,

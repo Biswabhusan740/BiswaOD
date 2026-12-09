@@ -1,224 +1,245 @@
-import { CurrencyPipe } from '@angular/common'
-import { ChangeDetectionStrategy, Component, ViewChild, computed, inject, signal } from '@angular/core'
+import { ChangeDetectionStrategy, Component, DestroyRef, ViewChild, computed, inject, signal } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ActivatedRoute, RouterLink } from '@angular/router'
-import type { Product, ProductFacetKey } from '../../core/models/home.model'
-import { BEST_SELLER_PRODUCTS, MENS_WEAR_PRODUCTS, NEW_ARRIVAL_PRODUCTS } from '../../core/data/home.data'
-import { CATEGORY_FILTERS, type CatalogFilterDefinition } from '../../core/data/taxonomy.data'
-import { ProductCardComponent } from '../../shared/components/product-card/product-card.component'
-import { QuickViewModalComponent } from '../../shared/components/quick-view-modal/quick-view-modal.component'
-
-const CATALOG = [...BEST_SELLER_PRODUCTS, ...NEW_ARRIVAL_PRODUCTS, ...MENS_WEAR_PRODUCTS]
-const PRICE_BANDS = [
-  { value: 'under-2000', label: 'Under ₹2,000' },
-  { value: '2000-5000', label: '₹2,000–₹5,000' },
-  { value: 'over-5000', label: 'Above ₹5,000' },
-]
+import { X, LucideAngularModule, SlidersHorizontal } from 'lucide-angular'
+import type { PlpProduct } from './models/plp.model'
+import { CATEGORY_BANNERS, SUBCATEGORIES } from './services/plp-catalog.data'
+import { ProductListingService, PAGE_SIZE } from './services/product-listing.service'
+import { BreadcrumbComponent } from './components/breadcrumb/breadcrumb.component'
+import { CategoryBannerComponent } from './components/category-banner/category-banner.component'
+import { SubcategoryNavigationComponent } from './components/subcategory-navigation/subcategory-navigation.component'
+import { FilterSidebarComponent } from './components/filter-sidebar/filter-sidebar.component'
+import { AppliedFiltersComponent } from './components/applied-filters/applied-filters.component'
+import { ListingToolbarComponent } from './components/listing-toolbar/listing-toolbar.component'
+import { ProductGridComponent } from './components/product-grid/product-grid.component'
+import { ProductQuickViewComponent } from './components/product-quick-view/product-quick-view.component'
+import { PaginationComponent } from './components/pagination/pagination.component'
+import { EmptyStateComponent } from './components/empty-state/empty-state.component'
+import { MobileFilterSheetComponent } from './components/mobile-filter-sheet/mobile-filter-sheet.component'
 
 @Component({
   selector: 'odop-product-listing-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CurrencyPipe, ProductCardComponent, QuickViewModalComponent, RouterLink],
+  imports: [
+    RouterLink,
+    LucideAngularModule,
+    BreadcrumbComponent,
+    CategoryBannerComponent,
+    SubcategoryNavigationComponent,
+    FilterSidebarComponent,
+    AppliedFiltersComponent,
+    ListingToolbarComponent,
+    ProductGridComponent,
+    ProductQuickViewComponent,
+    PaginationComponent,
+    EmptyStateComponent,
+    MobileFilterSheetComponent,
+  ],
   template: `
-    <main class="odop-plp-page odop-container" aria-labelledby="listing-heading">
-      <nav class="odop-breadcrumbs" aria-label="Breadcrumb">
-        <a routerLink="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ categoryTitle() }}</span>
-        @if (subcategory()) {
-          <span aria-hidden="true">/</span>
-          <span>{{ subcategoryTitle() }}</span>
-        }
-      </nav>
+    <main class="plp-page" id="plp-main" tabindex="-1">
 
-      <header class="odop-plp-heading">
-        <h1 id="listing-heading">{{ subcategoryTitle() || categoryTitle() }}</h1>
-        <p>Discover thoughtfully made pieces from Odisha’s weavers, artisans and craft communities.</p>
-      </header>
-
-      <nav class="odop-listing-tabs" aria-label="Shop categories">
-        <a routerLink="/shop/clothing" [class.is-active]="routeCategory() === 'clothing'">Clothing</a>
-        <a routerLink="/shop/handicrafts" [class.is-active]="routeCategory() === 'handicrafts'">Handicrafts</a>
-        <a routerLink="/shop/home-furnishing" [class.is-active]="routeCategory() === 'home-furnishing'">Home &amp; Living</a>
-      </nav>
-
-      <div class="odop-plp-layout">
-        <aside class="odop-plp-filters" aria-label="Product filters">
-          <div class="odop-filter-heading">
-            <h2>Filters</h2>
-            <button type="button" (click)="clearFilters()">Clear all</button>
-          </div>
-
-          <label class="odop-filter-control">
-            <span>Price</span>
-            <select [value]="priceBand()" (change)="setPriceBand($event)">
-              <option value="">All prices</option>
-              @for (band of priceBands; track band.value) {
-                <option [value]="band.value">{{ band.label }}</option>
-              }
-            </select>
-          </label>
-
-          @for (filter of activeFilters(); track filter.id) {
-            @if (optionsFor(filter).length > 0) {
-              <label class="odop-filter-control">
-                <span>{{ filter.label }}</span>
-                <select [value]="selectedFilters()[filter.id] || ''" (change)="setFilter(filter, $event)">
-                  <option value="">All {{ filter.label.toLowerCase() }}</option>
-                  @for (option of optionsFor(filter); track option) {
-                    <option [value]="option">{{ option }}</option>
-                  }
-                </select>
-              </label>
-            }
-          }
-        </aside>
-
-        <section class="odop-plp-results" aria-live="polite">
-          <div class="odop-plp-toolbar">
-            <p><strong>{{ filteredProducts().length }}</strong> pieces to explore</p>
-            <label>
-              <span>Sort by</span>
-              <select [value]="sortOrder()" (change)="setSortOrder($event)">
-                <option value="recommended">Recommended</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
-              </select>
-            </label>
-          </div>
-
-          @if (filteredProducts().length > 0) {
-            <div class="odop-product-grid odop-plp-grid">
-              @for (product of filteredProducts(); track product.id) {
-                <odop-product-card
-                  [product]="product"
-                  (quickView)="openQuickView($event)"
-                  (addToBag)="notifyBag($event)"
-                />
-              }
-            </div>
-          } @else {
-            <div class="odop-plp-empty">
-              <h2>No pieces in this edit just yet.</h2>
-              <p>Try another speciality or browse the full category while our artisans prepare more.</p>
-              <a class="odop-gold-btn" [routerLink]="categoryHref()">Explore {{ categoryTitle() }}</a>
-            </div>
-          }
-        </section>
+      <!-- Breadcrumb -->
+      <div class="plp-breadcrumb-wrap odop-container">
+        <odop-plp-breadcrumb [crumbs]="breadcrumbs()" />
       </div>
 
-      @if (bagMessage(); as message) {
-        <p class="odop-bag-toast" role="status" aria-live="polite">{{ message }}</p>
-      }
-    </main>
+      <!-- Category Hero Banner -->
+      <odop-category-banner [banner]="banner()" />
 
-    <odop-quick-view-modal #qvModal (addToBag)="notifyBag($event)" />
+      <!-- Subcategory Navigation -->
+      @if (subcategories().length > 0) {
+        <div class="plp-subcategory-wrap odop-container">
+          <odop-subcategory-navigation [subcategories]="subcategories()" />
+        </div>
+      }
+
+      <!-- Main layout: sidebar + products -->
+      <div class="plp-layout odop-container">
+
+        <!-- Desktop Filter Sidebar -->
+        @if (svc.sidebarOpen()) {
+          <div class="plp-sidebar-wrap">
+            <odop-filter-sidebar />
+          </div>
+        }
+
+        <!-- Right: products column -->
+        <div class="plp-products-col" [class.sidebar-collapsed]="!svc.sidebarOpen()">
+
+          <!-- Toolbar -->
+          <odop-listing-toolbar />
+
+          <!-- Applied filter chips -->
+          <odop-applied-filters />
+
+          <!-- Product count range info -->
+          @if (svc.totalCount() > 0) {
+            <div class="plp-results-header">
+              <button
+                type="button"
+                class="plp-sidebar-toggle-btn"
+                [attr.aria-expanded]="svc.sidebarOpen()"
+                [attr.aria-label]="svc.sidebarOpen() ? 'Hide filters' : 'Show filters'"
+                (click)="svc.toggleSidebar()"
+              >
+                <lucide-icon [img]="SlidersHorizontal" [size]="16" [strokeWidth]="1.75" aria-hidden="true" />
+                <span>{{ svc.sidebarOpen() ? 'Hide Filters' : 'Show Filters' }}</span>
+              </button>
+            </div>
+          }
+
+          <!-- Product Grid -->
+          @if (svc.totalCount() > 0) {
+            <odop-product-grid
+              [products]="svc.pagedProducts()"
+              [loading]="svc.loading()"
+              [listView]="svc.viewMode() === 'list'"
+              (quickView)="openQuickView($event)"
+              (addToBag)="handleAddToBag($event)"
+            />
+          } @else if (!svc.loading()) {
+            <odop-plp-empty-state
+              [showClearFilters]="svc.activeFilterCount() > 0"
+              (clearFilters)="svc.clearFilters()"
+            />
+          }
+
+          <!-- Add to bag toast -->
+          @if (bagToast()) {
+            <div class="plp-bag-toast" role="status" aria-live="polite">{{ bagToast() }}</div>
+          }
+
+          <!-- Pagination -->
+          @if (svc.totalCount() > PAGE_SIZE) {
+            <odop-plp-pagination
+              [currentPage]="svc.page()"
+              [totalPages]="svc.totalPages()"
+              [totalItems]="svc.totalCount()"
+              [pageSize]="PAGE_SIZE"
+              (pageChange)="svc.setPage($event)"
+            />
+          }
+        </div>
+      </div>
+
+      <!-- Mobile Filter Bottom Sheet -->
+      <odop-mobile-filter-sheet />
+
+      <!-- Mobile Sort Bottom Sheet -->
+      @if (svc.mobileSortOpen()) {
+        <div class="plp-sheet-backdrop" aria-hidden="true" (click)="svc.closeMobileSort()"></div>
+        <div class="plp-sort-sheet" role="dialog" aria-modal="true" aria-label="Sort products">
+          <div class="plp-filter-sheet-header">
+            <h2>Sort By</h2>
+            <button type="button" class="plp-sheet-close" aria-label="Close sort" (click)="svc.closeMobileSort()">
+              <lucide-icon [img]="X" [size]="20" [strokeWidth]="1.75" aria-hidden="true" />
+            </button>
+          </div>
+          <ul class="plp-sort-sheet-list">
+            @for (opt of sortOptions; track opt.value) {
+              <li>
+                <button
+                  type="button"
+                  class="plp-sort-sheet-option"
+                  [class.is-selected]="svc.sort() === opt.value"
+                  [attr.aria-pressed]="svc.sort() === opt.value"
+                  (click)="svc.setSort(opt.value); svc.closeMobileSort()"
+                >
+                  {{ opt.label }}
+                  @if (svc.sort() === opt.value) {
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" class="plp-sort-check"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                  }
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+
+      <!-- Quick View Dialog -->
+      <odop-product-quick-view #qvDialog (addToBag)="handleAddToBag($event)" />
+    </main>
   `,
 })
 export class ProductListingPageComponent {
+  readonly svc = inject(ProductListingService)
   private readonly route = inject(ActivatedRoute)
-  private readonly categorySlug = signal('clothing')
-  readonly subcategory = signal('')
-  readonly selectedFilters = signal<Partial<Record<CatalogFilterDefinition['id'], string>>>({})
-  readonly priceBand = signal('')
-  readonly sortOrder = signal('recommended')
-  readonly bagMessage = signal('')
-  readonly priceBands = PRICE_BANDS
-  @ViewChild('qvModal') private qvModal?: QuickViewModalComponent
-  private bagTimer?: number
+  private readonly destroyRef = inject(DestroyRef)
 
-  readonly routeCategory = computed(() => this.categorySlug())
-  readonly categoryTitle = computed(() => {
-    const category = this.categorySlug()
-    if (category === 'handicrafts') return 'Handicrafts'
-    if (category === 'home-furnishing') return 'Home & Living'
-    return 'Clothing & Textiles'
-  })
-  readonly subcategoryTitle = computed(() => {
-    const subcategory = this.subcategory()
-    if (subcategory === 'mens-clothing') return 'Men & Boys'
-    if (subcategory === 'womens-clothing') return "Women's Wear"
-    return subcategory.split('-').map(word => `${word[0]?.toUpperCase() ?? ''}${word.slice(1)}`).join(' ')
-  })
-  readonly activeFilters = computed(() => CATEGORY_FILTERS[this.categorySlug() === 'handicrafts' ? 'handicrafts' : 'clothing'])
+  @ViewChild('qvDialog') private qvDialog?: ProductQuickViewComponent
 
-  private readonly baseProducts = computed(() => {
-    const category = this.categorySlug()
-    return CATALOG.filter(product => {
-      if (category === 'home-furnishing') return product.tags?.includes('home-furnishing')
-      return product.category === (category === 'handicrafts' ? 'handicrafts' : 'clothing')
-    }).filter(product => !this.subcategory() || product.tags?.includes(this.subcategory()))
+  readonly PAGE_SIZE = PAGE_SIZE
+  readonly bagToast = signal('')
+
+  readonly X = X
+  readonly SlidersHorizontal = SlidersHorizontal
+
+  readonly sortOptions = [
+    { value: 'recommended' as const, label: 'Recommended' },
+    { value: 'newest' as const, label: 'New Arrivals' },
+    { value: 'price-low' as const, label: 'Price: Low to High' },
+    { value: 'price-high' as const, label: 'Price: High to Low' },
+    { value: 'rating' as const, label: 'Top Rated' },
+    { value: 'discount' as const, label: 'Best Discount' },
+  ]
+
+  private readonly _category = signal('')
+  private readonly _subcategory = signal('')
+
+  readonly banner = computed(() => {
+    const cat = this._category()
+    return CATEGORY_BANNERS[cat] ?? CATEGORY_BANNERS['default']
   })
 
-  readonly filteredProducts = computed(() => {
-    const selected = this.selectedFilters()
-    const filtered = this.baseProducts().filter(product => {
-      const priceBand = this.priceBand()
-      if (priceBand === 'under-2000' && product.price >= 2000) return false
-      if (priceBand === '2000-5000' && (product.price < 2000 || product.price > 5000)) return false
-      if (priceBand === 'over-5000' && product.price <= 5000) return false
+  readonly subcategories = computed(() => {
+    const cat = this._category()
+    return SUBCATEGORIES[cat] ?? []
+  })
 
-      for (const [key, value] of Object.entries(selected)) {
-        if (!value) continue
-        if (key === 'district' && product.district !== value) return false
-        if (key === 'giTag' && (value === 'GI verified') !== Boolean(product.giVerified)) return false
-        if (key !== 'district' && key !== 'giTag' && product.facets?.[key as ProductFacetKey] !== value) return false
-      }
-      return true
-    })
-
-    if (this.sortOrder() === 'price-low') return filtered.sort((a, b) => a.price - b.price)
-    if (this.sortOrder() === 'price-high') return filtered.sort((a, b) => b.price - a.price)
-    return filtered
+  readonly breadcrumbs = computed(() => {
+    const cat = this._category()
+    const sub = this._subcategory()
+    const crumbs: Array<{ label: string; href?: string }> = [
+      { label: 'Home', href: '/' },
+      { label: this.categoryLabel(cat), href: `/category/${cat}` },
+    ]
+    if (sub) {
+      crumbs.push({ label: this.subcategoryLabel(sub) })
+    }
+    return crumbs
   })
 
   constructor() {
-    this.route.paramMap.pipe(takeUntilDestroyed()).subscribe(params => {
-      this.categorySlug.set(params.get('category') ?? 'home-furnishing')
-      this.subcategory.set(params.get('subcategory') ?? '')
-      this.clearFilters()
+    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
+      const category = params.get('category') ?? 'all'
+      const subcategory = params.get('subcategory') ?? ''
+      this._category.set(category)
+      this._subcategory.set(subcategory)
+      this.svc.setRouteContext(category, subcategory)
     })
   }
 
-  categoryHref(): string {
-    return this.categorySlug() === 'home-furnishing' ? '/shop/home-furnishing' : `/shop/${this.categorySlug()}`
+  openQuickView(product: PlpProduct) {
+    this.qvDialog?.open(product)
   }
 
-  optionsFor(filter: CatalogFilterDefinition): string[] {
-    if (filter.id === 'giTag') {
-      return this.baseProducts().some(product => product.giVerified) ? ['GI verified', 'Not GI tagged'] : []
+  handleAddToBag(product: PlpProduct) {
+    this.bagToast.set(`${product.title} added to cart.`)
+    window.setTimeout(() => this.bagToast.set(''), 2800)
+  }
+
+  private categoryLabel(cat: string): string {
+    const labels: Record<string, string> = {
+      clothing: 'Clothing & Textiles',
+      handicrafts: 'Handicrafts',
+      'home-furnishing': 'Home & Living',
+      'home-living': 'Home & Living',
+      jewellery: 'Jewellery',
     }
-    const values = this.baseProducts()
-      .map(product => filter.id === 'district' ? product.district : product.facets?.[filter.id as ProductFacetKey])
-      .filter((value): value is string => Boolean(value))
-    return [...new Set(values)].sort((a, b) => a.localeCompare(b))
+    return labels[cat] ?? 'All Products'
   }
 
-  setFilter(filter: CatalogFilterDefinition, event: Event): void {
-    const value = (event.target as HTMLSelectElement).value
-    this.selectedFilters.update(filters => ({ ...filters, [filter.id]: value }))
-  }
-
-  setPriceBand(event: Event): void {
-    this.priceBand.set((event.target as HTMLSelectElement).value)
-  }
-
-  setSortOrder(event: Event): void {
-    this.sortOrder.set((event.target as HTMLSelectElement).value)
-  }
-
-  clearFilters(): void {
-    this.selectedFilters.set({})
-    this.priceBand.set('')
-  }
-
-  openQuickView(product: Product): void {
-    this.qvModal?.open(product)
-  }
-
-  notifyBag(product: Product): void {
-    this.bagMessage.set(`${product.title} added to your preview bag.`)
-    if (this.bagTimer !== undefined) window.clearTimeout(this.bagTimer)
-    this.bagTimer = window.setTimeout(() => this.bagMessage.set(''), 2600)
+  private subcategoryLabel(sub: string): string {
+    return sub.split('-').map(w => w[0]?.toUpperCase() + w.slice(1)).join(' ')
   }
 }

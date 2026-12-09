@@ -55,20 +55,31 @@
   transform: translateY(4px);
 }
 
+.odop-navbar .odop-container {
+  max-width: 100%;
+  padding-inline: var(--page-gutter);
+}
+
 .odop-navbar-inner {
-  min-height: 76px;
-  padding-block: 10px;
+  min-height: 84px;
+  padding-block: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: clamp(14px, 2.4vw, 36px);
 }
 
+@media (min-width: 1024px) {
+  .odop-navbar-inner {
+    min-height: 104px;
+  }
+}
+
 .odop-navbar-logo {
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
-  width: clamp(104px, 9.5vw, 150px);
+  width: var(--odop-logo-width);
 }
 
 .odop-navbar-logo img {
@@ -80,7 +91,7 @@
 .odop-navbar-state-emblem {
   display: block;
   flex: 0 0 auto;
-  width: clamp(56.9px, 5.2vw, 82px);
+  width: clamp(62px, 5.8vw, 86px);
   aspect-ratio: 1;
   object-fit: contain;
   filter: brightness(0.78) saturate(0.9);
@@ -89,8 +100,8 @@
 
 .odop-search-wrap {
   position: relative;
-  flex: 1;
-  max-width: 580px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .odop-search-box {
@@ -177,10 +188,10 @@
 .odop-nav-action {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 44px;
-  padding-inline: 8px;
-  font-size: 14.5px;
+  padding-inline: 10px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--odop-charcoal);
   text-decoration: none;
@@ -195,16 +206,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 14px;
+  min-width: 164px;
+  min-height: 48px;
+  padding: 0 24px;
   border: 1px solid var(--odop-gold);
   border-radius: 6px;
   background: var(--odop-burgundy);
   color: var(--odop-ivory);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: background 180ms ease;
 }
 
@@ -1348,7 +1361,7 @@ odop-product-showcase .odop-product-quick-actions {
 
 .odop-product-tag.is-gi-verified {
   top: auto;
-  bottom: 18px;
+  bottom: 36px;
   border-color: rgb(232 203 145 / 0.8);
   background: var(--odop-card);
   color: var(--odop-burgundy);
@@ -1357,7 +1370,7 @@ odop-product-showcase .odop-product-quick-actions {
 
 .odop-product-tag.is-preview {
   top: auto;
-  bottom: 18px;
+  bottom: 36px;
   border-color: rgb(255 247 232 / 0.8);
   background: #fff8ec;
   color: #612d24;
@@ -1396,15 +1409,16 @@ odop-product-showcase .odop-product-quick-actions {
 
 .odop-product-body {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   flex: 1;
-  margin-top: 8px;
+  margin-top: -22px;
   padding: 22px;
   border-top: 1px solid #e2c18d;
   border-radius: 18px 18px 0 0;
   background: var(--odop-card);
+  box-shadow: 0 -12px 24px rgb(83 43 14 / 0.12);
   isolation: isolate;
 }
 
@@ -3822,6 +3836,12 @@ odop-shop-by-budget odop-premium-background .section-content {
 }
 
 @media (max-width: 640px) {
+  .odop-product-media .odop-parallax-layer,
+  .odop-festival-media .odop-parallax-layer {
+    scale: 1;
+    translate: 0 0;
+  }
+
   .odop-festival-section {
     padding-block: 48px 32px;
   }
