@@ -1,0 +1,58 @@
+<section
+  class="seller-marketplace"
+  [class.dark-theme]="theme === 'dark'"
+  aria-label="A marketplace for every maker"
+>
+  <div class="marketplace-container">
+    <h2 class="marketplace-heading">
+      MARKETPLACE
+    </h2>
+
+    <div class="seller-gallery">
+      @for (seller of sellers; track seller.id; let i = $index) {
+        <article
+          class="seller-card"
+          [class.is-active]="activeIndex() === i"
+          (mouseenter)="activate(i)"
+          (focusin)="activate(i)"
+        >
+          <button
+            class="card-trigger"
+            type="button"
+            [attr.aria-label]="'Explore ' + seller.title"
+            [attr.aria-pressed]="activeIndex() === i"
+            (click)="activate(i)"
+          ></button>
+
+          <img
+            class="seller-image"
+            [src]="seller.image"
+            [alt]="seller.title"
+            [style.object-position]="seller.position"
+            loading="lazy"
+            decoding="async"
+          />
+
+          <div class="image-gradient"></div>
+          <div class="card-highlight"></div>
+
+          <div class="seller-content">
+            <h3>{{ seller.title }}</h3>
+            <div class="seller-divider"></div>
+
+            @if (activeIndex() === i) {
+              <a
+                class="seller-cta"
+                routerLink="/seller/register"
+                [queryParams]="{ type: seller.id }"
+              >
+                Start Selling
+                <span aria-hidden="true">↗</span>
+              </a>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

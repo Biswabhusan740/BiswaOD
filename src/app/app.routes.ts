@@ -1,5 +1,6 @@
 import type { Routes } from '@angular/router'
-import { SellerIntroductionComponent } from './features/seller-introduction/seller-introduction.component'
+import { SellerAcquisitionComponent } from './features/seller-portal/seller-acquisition.component'
+import { StorageShippingComponent } from './features/seller-portal/storage-shipping.component'
 import { SellerRegistrationComponent } from './features/seller-introduction/seller-registration.component'
 import { ProductDetailPageComponent } from './features/product-details/product-detail-page.component'
 import { ProductListingPageComponent } from './features/product-listing/product-listing-page.component'
@@ -7,6 +8,16 @@ import { HomePageComponent } from './features/home/home-page.component'
 import { MarketplaceShellComponent } from './layout/marketplace-shell.component'
 
 export const APP_ROUTES: Routes = [
+  // Seller Portal Module 01 — outside the marketplace shell (before wildcard)
+  {
+    path: 'become-a-seller',
+    component: SellerAcquisitionComponent,
+  },
+  {
+    path: 'seller/storage-shipping',
+    component: StorageShippingComponent,
+  },
+
   {
     path: '',
     component: MarketplaceShellComponent,
@@ -42,7 +53,6 @@ export const APP_ROUTES: Routes = [
       { path: 'product/:slug', component: ProductDetailPageComponent },
 
       // Seller
-      { path: 'become-a-seller', component: SellerIntroductionComponent },
       { path: 'seller/register', component: SellerRegistrationComponent },
 
       { path: '**', redirectTo: '' },

@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, signal } from '@angu
         class="plp-filter-group-toggle"
         [attr.aria-expanded]="open()"
         [attr.aria-controls]="'filter-group-' + groupId"
-        (click)="toggle()"
+        (click)="open.update(v => !v)"
       >
         <span>{{ label }}</span>
         @if (activeCount > 0) {
@@ -39,9 +39,5 @@ export class FilterGroupComponent implements OnInit {
 
   ngOnInit() {
     this.open.set(this.defaultOpen)
-  }
-
-  toggle(): void {
-    this.open.update(value => !value)
   }
 }

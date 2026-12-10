@@ -71,8 +71,56 @@
 
 @media (min-width: 1024px) {
   .odop-navbar-inner {
-    min-height: 104px;
+    min-height: 96px;
+    padding-block: 0;
   }
+}
+
+.odop-brand-sep {
+  width: 1px;
+  height: 44px;
+  background: rgba(184, 138, 80, 0.25);
+  flex-shrink: 0;
+}
+
+.odop-cm-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.odop-cm-photo {
+  align-self: flex-end;
+  height: clamp(64px, 6vw, 86px);
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.odop-cm-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.odop-cm-name {
+  font-size: clamp(13px, 1vw, 15.5px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #350b0e;
+  white-space: nowrap;
+}
+
+.odop-cm-role {
+  font-size: clamp(11.5px, 0.85vw, 13px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: #5e5047;
+  white-space: nowrap;
 }
 
 .odop-navbar-logo {
@@ -209,16 +257,16 @@
   min-width: 164px;
   min-height: 48px;
   padding: 0 24px;
-  border: 1px solid var(--odop-gold);
+  border: 1px solid #d4aa72;
   border-radius: 6px;
-  background: var(--odop-burgundy);
-  color: var(--odop-ivory);
+  background: #350b0e;
+  color: #fff8ef;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background 180ms ease;
+  transition: background 200ms ease;
 }
 
 .odop-seller-cta-top:hover {
@@ -4257,5 +4305,798 @@ odop-shop-by-budget odop-premium-background .section-content {
 
   .odop-product-grid:not(.odop-plp-grid) > odop-product-card {
     flex: initial;
+  }
+}
+
+/* ── District Specialities Section ── */
+.district-specialities {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 600px;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    #FFFBF5 0%,
+    #F8F0E3 65%,
+    #F0E0CA 100%
+  );
+  padding-block: 0 24px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+    opacity: 0.13;
+    mix-blend-mode: multiply;
+  }
+
+  .district-decor {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .district-decor--chakra {
+    top: -80px;
+    left: -80px;
+    width: 240px;
+    height: auto;
+    opacity: 0.22;
+    filter: invert(1) sepia(0.8) saturate(2.5) hue-rotate(355deg);
+    mix-blend-mode: multiply;
+  }
+
+  .district-decor--motif {
+    top: 20px;
+    right: 24px;
+    width: 160px;
+    height: auto;
+    opacity: 0.85;
+    mix-blend-mode: multiply;
+  }
+
+  .district-decor--village {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: min(82%, 1440px);
+    max-height: 150px;
+    height: auto;
+    object-fit: contain;
+    object-position: center bottom;
+    opacity: 0.1;
+    mix-blend-mode: multiply;
+  }
+
+  @media (max-width: 1023px) {
+    .district-decor--chakra {
+      width: 180px;
+      top: -75px;
+      left: -75px;
+    }
+
+    .district-decor--motif {
+      width: 120px;
+      top: 16px;
+      right: 16px;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .district-decor--chakra {
+      width: 130px;
+      top: -55px;
+      left: -55px;
+      opacity: 0.18;
+    }
+
+    .district-decor--motif {
+      width: 88px;
+      opacity: 0.65;
+    }
+  }
+
+  .district-container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .district-header {
+    text-align: center;
+    max-width: 600px;
+    margin-inline: auto;
+
+    h2 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 500;
+      line-height: 1.06;
+      color: var(--ink);
+
+      em {
+        color: var(--maroon);
+        font-style: italic;
+      }
+    }
+
+    p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+  }
+}
+
+/* ── District Specialities Cards & Controls ── */
+.district-specialities {
+  .district-header {
+    text-align: left;
+    max-width: 680px;
+    margin-inline: 0;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+
+  .district-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--maroon);
+  }
+
+  .district-eyebrow-line {
+    width: 28px;
+    height: 2px;
+    background: var(--gold, #b88a50);
+  }
+
+  .district-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .district-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .district-pill {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid rgba(36, 23, 19, 0.14);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+
+    &:hover {
+      border-color: var(--maroon);
+      color: var(--maroon);
+    }
+
+    &.is-active {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+
+  .district-arrows {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .district-arrow-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(36, 23, 19, 0.18);
+    background: #fff;
+    color: var(--ink);
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &--primary {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #fff;
+    }
+  }
+
+  .district-carousel-viewport {
+    overflow: hidden;
+    width: 100%;
+    padding-block: 4px;
+  }
+
+  .district-grid.district-carousel-track {
+    display: flex;
+    gap: 20px;
+    border: 0;
+    box-shadow: none;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .district-card {
+    flex: 0 0 100%;
+  }
+
+  @media (min-width: 640px) {
+    .district-card {
+      flex: 0 0 calc((100% - 20px) / 2);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .district-card {
+      flex: 0 0 calc((100% - 60px) / 4);
+    }
+  }
+
+  .district-card {
+    background: #fffbf4;
+    border: 1px solid rgba(184, 138, 80, 0.32);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 10px rgba(36, 23, 19, 0.04);
+    transition: transform 220ms ease, border-color 220ms ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: rgba(118, 45, 41, 0.4);
+    }
+
+    &:hover .district-card-media > img {
+      transform: scale(1.03);
+    }
+  }
+
+  .district-card-media {
+    position: relative;
+    overflow: visible;
+
+    > img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      object-fit: cover;
+      display: block;
+      transition: transform 250ms ease;
+    }
+  }
+
+  .district-card-detail {
+    position: absolute;
+    right: 14px;
+    bottom: -24px;
+    width: 88px;
+    height: 100px;
+    padding: 3px;
+    border-radius: 7px;
+    border: 1px solid rgba(184, 138, 80, 0.65);
+    background: #fffbf4;
+    box-shadow: 0 3px 10px rgba(36, 23, 19, 0.12);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+  }
+
+  .district-card-body {
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+
+    h3 {
+      margin: 0 0 2px;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--maroon);
+      padding-right: 96px;
+    }
+  }
+
+  .district-card-region {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .district-card-craft {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .district-card-desc {
+    margin: 0 0 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    flex: 1 1 auto;
+  }
+
+  .district-card-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgba(118, 45, 41, 0.35);
+    border-radius: 6px;
+    color: var(--maroon);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    align-self: flex-start;
+    transition: background-color 160ms ease, color 160ms ease;
+
+    &:hover {
+      background: var(--maroon);
+      color: #fff;
+    }
+  }
+
+  .district-dropdown-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .district-pill--dropdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .district-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 30;
+    width: 260px;
+    background: #fff;
+    border: 1px solid rgba(36, 23, 19, 0.14);
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(36, 23, 19, 0.14);
+    overflow: hidden;
+  }
+
+  .district-search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(36, 23, 19, 0.1);
+    color: var(--muted);
+
+    input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      font-size: 13px;
+      color: var(--ink);
+      background: transparent;
+    }
+  }
+
+  .district-dropdown-list {
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  .district-dropdown-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+
+    small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    &:hover,
+    &.is-selected {
+      background: rgba(118, 45, 41, 0.08);
+      color: var(--maroon);
+    }
+  }
+
+  .district-footer-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .district-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 6px;
+    background: var(--maroon);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease;
+
+    &:hover {
+      background: #521718;
+    }
+  }
+}
+
+/* ── Expanding District Gallery (Native SCSS) ── */
+.seller-gallery {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  height: 440px;
+}
+
+.seller-card {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--odop-district-ivory-surface, linear-gradient(145deg, #fffcf6 0%, #f3e7d5 60%, #eadbc8 100%));
+  transition: flex-grow var(--odop-district-motion-duration, 650ms) var(--odop-district-motion-easing, cubic-bezier(0.22, 1, 0.36, 1)), background-color 350ms ease;
+
+  &.is-active {
+    flex-grow: 7.5;
+    border: none;
+    background:
+      radial-gradient(ellipse at 75% 0%, rgba(255, 255, 255, 0.38), transparent 65%),
+      linear-gradient(
+        135deg,
+        var(--district-highlight, #faf5ea) 0%,
+        var(--district-surface, #e9dfc5) 55%,
+        var(--district-depth, #d8c9a9) 100%
+      );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      0 8px 24px rgba(53, 11, 14, 0.06);
+  }
+
+  &__media {
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 0;
+    width: 100%;
+    height: 75%;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: transparent;
+    cursor: pointer;
+    transition:
+      width var(--odop-district-motion-duration, 650ms) var(--odop-district-motion-easing, cubic-bezier(0.22, 1, 0.36, 1)),
+      height var(--odop-district-motion-duration, 650ms) var(--odop-district-motion-easing, cubic-bezier(0.22, 1, 0.36, 1));
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter:
+        contrast(var(--odop-district-image-contrast, 1.06))
+        saturate(var(--odop-district-image-saturation, 1.08))
+        brightness(var(--odop-district-image-brightness, 1.02));
+      transform: scale(1.04);
+      transition: transform 800ms var(--odop-district-motion-easing, cubic-bezier(0.22, 1, 0.36, 1)), filter 450ms ease;
+    }
+  }
+
+  &.is-active &__media {
+    width: 68%;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 50%,
+      rgba(0, 0, 0, 0.85) 60%,
+      rgba(0, 0, 0, 0.4) 75%,
+      rgba(0, 0, 0, 0.08) 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 50%,
+      rgba(0, 0, 0, 0.85) 60%,
+      rgba(0, 0, 0, 0.4) 75%,
+      rgba(0, 0, 0, 0.08) 90%,
+      transparent 100%
+    );
+
+    img {
+      transform: scale(1);
+    }
+  }
+
+  &__preview {
+    position: absolute;
+    inset: 75% 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    text-align: left;
+    background: transparent;
+    cursor: pointer;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__number {
+    color: #896137;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  &__name {
+    color: #2b1a12;
+    font-family: var(--serif, Georgia, serif);
+    font-size: clamp(15px, 1.2vw, 22px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  &__content {
+    position: absolute;
+    inset: 0 0 0 52%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: var(--odop-district-text-primary, #350b0e);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(14px);
+    transition: opacity 200ms ease, transform 280ms ease, visibility 200ms ease;
+  }
+
+  &.is-active &__content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    transition-delay: 220ms;
+  }
+
+  &__counter {
+    font-size: 14px;
+    color: var(--odop-district-text-primary, #350b0e);
+  }
+
+  h2 {
+    margin: 12px 0 6px;
+    font-family: var(--serif, Georgia, serif);
+    font-size: clamp(28px, 2.6vw, 44px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--odop-district-text-primary, #350b0e);
+  }
+
+  &__tagline {
+    margin: 0;
+    font-family: var(--serif, Georgia, serif);
+    font-size: clamp(17px, 1.5vw, 22px);
+    font-style: italic;
+    color: var(--odop-district-text-primary, #350b0e);
+  }
+
+  &__description {
+    margin: 14px 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--odop-district-text-primary, #350b0e);
+  }
+
+  &__craft {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    margin: 14px 0 22px;
+
+    img {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border: 1px solid rgba(53, 11, 14, 0.25);
+      border-radius: 12px;
+    }
+
+    span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--odop-district-text-primary, #350b0e);
+    }
+
+    h3 {
+      margin: 4px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--odop-district-text-primary, #350b0e);
+    }
+
+    p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--odop-district-text-primary, #350b0e);
+    }
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--odop-district-cta-background, #350b0e);
+    color: var(--odop-district-cta-text, #fdf8f0);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 300ms ease, transform 300ms ease;
+
+    &:hover {
+      background: #581519;
+    }
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+}
+
+.district-progress-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.district-progress-track {
+  flex: 1 1 auto;
+  height: 3px;
+  background: rgba(36, 23, 19, 0.12);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.district-progress-fill {
+  height: 100%;
+  background: var(--maroon);
+  transition: width 300ms ease;
+}
+
+.district-progress-counter {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .seller-gallery {
+    height: auto;
+    min-height: 460px;
+  }
+
+  .seller-card {
+    display: none;
+
+    &.is-active {
+      display: flex;
+      flex-direction: column;
+      min-height: 540px;
+    }
+
+    &__media,
+    &.is-active &__media {
+      position: relative;
+      width: 100%;
+      height: 260px;
+    }
+
+    &__content {
+      position: relative;
+      inset: auto;
+      padding: 24px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seller-card,
+  .seller-card * {
+    transition: none !important;
+    animation: none !important;
   }
 }

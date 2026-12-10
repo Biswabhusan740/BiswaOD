@@ -2,6 +2,7 @@
 @use 'home';
 @use 'plp';
 @use 'navigation-drawer';
+@use 'seller-portal';
 
 @layer base {
   html { scroll-behavior: smooth; }

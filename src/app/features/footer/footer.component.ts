@@ -18,7 +18,7 @@ export class FooterComponent {
   readonly social = footerSocial
   readonly policies = footerPolicies
   readonly year = new Date().getFullYear()
-  readonly wordmark = `${import.meta.env.BASE_URL}images/odop-logo.svg`
+  readonly wordmark = `${import.meta.env.BASE_URL}images/odop-logo.png`
   readonly templeImage = `${import.meta.env.BASE_URL}images/footer/jagannath-temple-footer.png`
   readonly wordmarkMissing = signal(false)
   readonly signedUp = signal(false)

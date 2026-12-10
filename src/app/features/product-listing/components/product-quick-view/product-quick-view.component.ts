@@ -95,7 +95,7 @@ import type { PlpProduct } from '../../models/plp.model'
                   [class.is-active]="wishlisted()"
                   [attr.aria-pressed]="wishlisted()"
                   aria-label="Add to wishlist"
-                  (click)="toggleWishlist()"
+                  (click)="wishlisted.update(v => !v)"
                 >
                   <lucide-icon [img]="Heart" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
                 </button>
@@ -146,10 +146,6 @@ export class ProductQuickViewComponent {
     this.wishlisted.set(false)
     this.product.set(product)
     this.dialogRef.nativeElement.showModal()
-  }
-
-  toggleWishlist(): void {
-    this.wishlisted.update(value => !value)
   }
 
   handleClose() {

@@ -17,4 +17,17 @@
   --section: clamp(62px, 7vw, 108px);
   --speed: 280ms;
   --slide-speed: 590ms;
+  --odop-district-surface-primary: #d4aa72;
+  --odop-district-surface-highlight: #ebd3ae;
+  --odop-district-surface-reflection: #e2c291;
+  --odop-district-surface-depth: #c99a60;
+  --odop-district-text-primary: #350b0e;
+  --odop-district-cta-background: #350b0e;
+  --odop-district-cta-text: #fdf8f0;
+  --odop-district-image-contrast: 1.06;
+  --odop-district-image-saturation: 1.08;
+  --odop-district-image-brightness: 1.02;
+  --odop-district-motion-duration: 650ms;
+  --odop-district-motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --odop-district-ivory-surface: linear-gradient(145deg, #fffcf6 0%, #f3e7d5 60%, #eadbc8 100%);
 }

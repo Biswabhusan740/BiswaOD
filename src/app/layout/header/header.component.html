@@ -15,8 +15,9 @@
   <div class="odop-container odop-navbar-inner">
     <div class="odop-navbar-brand">
       <a class="odop-navbar-logo" routerLink="/" aria-label="ODOP Odisha — Back to landing page" (click)="closeNavigation()">
-        <img src="/images/odop-logo.svg" alt="ODOP Odisha" width="2491" height="1135" />
+        <img src="/images/odop-logo.png" alt="ODOP Odisha" width="2491" height="1135" />
       </a>
+      <span class="odop-brand-sep" aria-hidden="true"></span>
       <img
         class="odop-navbar-state-emblem"
         src="/images/heritage/odisha-state-emblem.png"
@@ -25,6 +26,22 @@
         height="400"
         decoding="async"
       />
+      <span class="odop-brand-sep" aria-hidden="true"></span>
+      <div class="odop-cm-identity">
+        <img
+          class="odop-cm-photo"
+          src="/images/cm-odisha.jpg"
+          alt="Shri Mohan Charan Majhi, Chief Minister, Odisha"
+          width="84"
+          height="84"
+          decoding="async"
+        />
+        <div class="odop-cm-text">
+          <strong class="odop-cm-name">Shri Mohan Charan Majhi</strong>
+          <span class="odop-cm-role">Chief Minister, Odisha</span>
+        </div>
+      </div>
+      <span class="odop-brand-sep odop-brand-sep--end" aria-hidden="true"></span>
     </div>
 
     <div class="odop-search-wrap" (keydown.escape)="searchQuery.set('')">
