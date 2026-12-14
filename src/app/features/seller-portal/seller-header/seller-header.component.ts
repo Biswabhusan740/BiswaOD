@@ -61,7 +61,7 @@ const SELLER_NAV_MENUS: SellerNavDropdown[] = [
       <div class="sp-header-inner">
         <div class="sp-brand-group">
           <a class="sp-brand" routerLink="/" aria-label="Back to ODOP Marketplace">
-            <img src="/images/odop-logo.png" alt="ODOP Odisha" class="sp-brand-logo" width="120" height="55" />
+            <img src="/images/odop-logo.webp" alt="ODOP Odisha" class="sp-brand-logo" width="120" height="55" />
           </a>
           <span class="sp-brand-divider" aria-hidden="true"></span>
           <span class="sp-brand-label">Seller Portal</span>

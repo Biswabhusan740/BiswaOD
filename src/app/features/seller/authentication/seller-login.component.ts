@@ -111,7 +111,7 @@ const REG_STEPS = ['Stakeholder', 'Applicant', 'Verification', 'Business', 'Docu
 
           <div class="auth-top-row">
             <a class="auth-logo" routerLink="/become-a-seller" aria-label="ODOP Odisha">
-              <img src="/images/odop-logo.png" alt="ODOP Odisha — One District One Product" />
+              <img src="/images/odop-logo.webp" alt="ODOP Odisha — One District One Product" />
             </a>
 
             <div class="auth-lang-switch" role="group" aria-label="Language selector">

@@ -27,19 +27,19 @@ export class SellerMarketplaceComponent {
     {
       id: 'individual-weaver',
       title: 'Individual Weaver',
-      image: '/images/seller-hero-weaver.jpg',
+      image: '/images/seller-hero-weaver.webp',
       position: '50% 40%',
     },
     {
       id: 'individual-artisan',
       title: 'Individual Artisan',
-      image: '/images/artisan-stage-creation.jpg',
+      image: '/images/artisan-stage-creation.webp',
       position: '50% 50%',
     },
     {
       id: 'self-help-group',
       title: 'Self-Help Group',
-      image: '/images/seller-advantage/wider-market-reach.jpg',
+      image: '/images/seller-advantage/wider-market-reach.webp',
       position: '50% 40%',
     },
     {
@@ -51,19 +51,19 @@ export class SellerMarketplaceComponent {
     {
       id: 'producer-group',
       title: 'Producer Group',
-      image: '/images/artisan-stage-weaving.jpg',
+      image: '/images/artisan-stage-weaving.webp',
       position: '50% 45%',
     },
     {
       id: 'msme',
       title: 'MSME',
-      image: '/images/seller-advantage/digital-product-catalogue.jpg',
+      image: '/images/seller-advantage/digital-product-catalogue.webp',
       position: '50% 50%',
     },
     {
       id: 'other-eligible-entity',
       title: 'Other Eligible Entity',
-      image: '/images/seller-advantage/verified-seller-identity.jpg',
+      image: '/images/seller-advantage/verified-seller-identity.webp',
       position: '50% 40%',
     },
   ]

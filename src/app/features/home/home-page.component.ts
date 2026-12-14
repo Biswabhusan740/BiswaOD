@@ -8,7 +8,6 @@ import { FeaturedSellersComponent } from './sections/featured-sellers/featured-s
 import { FestivalCollectionsComponent } from './sections/festival-collections/festival-collections.component'
 import { DistrictSpecialitiesComponent } from './sections/district-specialities/district-specialities.component'
 import { GiHeritageCollectionComponent } from './sections/gi-heritage-collection/gi-heritage-collection.component'
-import { HandicraftShowcaseComponent } from './sections/handicraft-showcase/handicraft-showcase.component'
 import { HeritageStoriesComponent } from './sections/heritage-stories/heritage-stories.component'
 import { ProductShowcaseComponent } from './sections/product-showcase/product-showcase.component'
 import { RecentlyViewedComponent } from './sections/recently-viewed/recently-viewed.component'
@@ -32,7 +31,6 @@ import template from './home-page.component.html?raw'
     FestivalCollectionsComponent,
     DistrictSpecialitiesComponent,
     GiHeritageCollectionComponent,
-    HandicraftShowcaseComponent,
     HeritageStoriesComponent,
     HeroCarouselComponent,
     ProductShowcaseComponent,

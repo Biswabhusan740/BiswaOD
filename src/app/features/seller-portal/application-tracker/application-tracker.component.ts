@@ -52,7 +52,7 @@ const ACTIVITY = [
       <div class="at-brand-bar">
         <div class="at-container at-brand-row">
           <div class="at-brand">
-            <img src="/images/odop-logo.png" alt="ODOP Odisha — One District One Product" style="height: 44px; width: auto;" />
+            <img src="/images/odop-logo.webp" alt="ODOP Odisha — One District One Product" style="height: 44px; width: auto;" />
           </div>
           <a class="at-back-link" routerLink="/become-a-seller">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>
