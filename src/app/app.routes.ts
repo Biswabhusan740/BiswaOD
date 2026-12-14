@@ -1,7 +1,7 @@
 import type { Routes } from '@angular/router'
 import { SellerAcquisitionComponent } from './features/seller-portal/seller-acquisition.component'
+import { ApplicationTrackerComponent } from './features/seller-portal/application-tracker/application-tracker.component'
 import { StorageShippingComponent } from './features/seller-portal/storage-shipping.component'
-import { SellerRegistrationComponent } from './features/seller-introduction/seller-registration.component'
 import { ProductDetailPageComponent } from './features/product-details/product-detail-page.component'
 import { ProductListingPageComponent } from './features/product-listing/product-listing-page.component'
 import { HomePageComponent } from './features/home/home-page.component'
@@ -16,6 +16,14 @@ export const APP_ROUTES: Routes = [
   {
     path: 'seller/storage-shipping',
     component: StorageShippingComponent,
+  },
+  {
+    path: 'seller/track-application',
+    component: ApplicationTrackerComponent,
+  },
+  {
+    path: 'seller',
+    loadChildren: () => import('./features/seller/seller.routes').then((m) => m.SELLER_ROUTES),
   },
 
   {
@@ -52,8 +60,21 @@ export const APP_ROUTES: Routes = [
       // Product Detail Page
       { path: 'product/:slug', component: ProductDetailPageComponent },
 
-      // Seller
-      { path: 'seller/register', component: SellerRegistrationComponent },
+      // Stakeholder Directory
+      {
+        path: 'directory',
+        loadComponent: () =>
+          import('./features/directory/stakeholder-directory.component').then(
+            (m) => m.StakeholderDirectoryComponent
+          ),
+      },
+      {
+        path: 'directory/:id',
+        loadComponent: () =>
+          import('./features/directory/stakeholder-profile.component').then(
+            (m) => m.StakeholderProfileComponent
+          ),
+      },
 
       { path: '**', redirectTo: '' },
     ],

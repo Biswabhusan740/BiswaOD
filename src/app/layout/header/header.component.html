@@ -178,7 +178,9 @@
     </div>
   </div>
 
-  <odop-category-navigation />
+  @if (!isSellerRoute()) {
+    <odop-category-navigation />
+  }
 </header>
 
 <odop-info-dialog #navDialog headingId="navbar-dialog-title" />

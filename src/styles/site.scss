@@ -3,6 +3,8 @@
 @use 'plp';
 @use 'navigation-drawer';
 @use 'seller-portal';
+@use 'application-tracker';
+@use 'seller-auth';
 
 @layer base {
   html { scroll-behavior: smooth; }

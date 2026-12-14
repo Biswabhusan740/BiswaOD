@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core'
 import { RouterLink } from '@angular/router'
 import {
   ArrowRight, BadgeCheck, BarChart3, BookOpen, Check, ChevronDown,
@@ -9,6 +9,7 @@ import {
 import { SellerHeaderComponent } from './seller-header/seller-header.component'
 import { SellerMarketplaceComponent } from './components/seller-marketplace/seller-marketplace.component'
 import { FooterComponent } from '../footer/footer.component'
+import { SellerAuthService } from '../seller/authentication/seller-auth.service'
 
 interface JourneyStage {
   id: string
@@ -384,16 +385,6 @@ const FAQS = [
 
                 <p class="sp-hero-desc">
                   ODOP is here for you — helping your creativity reach more homes and your dreams grow beyond boundaries.
-                </p>
-
-                <div class="sp-hero-actions">
-                  <a class="sp-btn-primary" routerLink="/seller/register">
-                    <span>Register as a Seller</span>
-                    <lucide-icon [img]="ArrowRight" [size]="17" [strokeWidth]="1.75" aria-hidden="true" />
-                  </a>
-                </div>
-                <p class="sp-hero-login">
-                  Already a seller? <a routerLink="/seller/register">Log in</a>
                 </p>
               </div>
             </div>
@@ -792,7 +783,9 @@ const FAQS = [
               <span>Start Selling</span>
               <lucide-icon [img]="ArrowRight" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
             </a>
-            <a class="sp-btn-secondary" routerLink="/seller/register">Track Application</a>
+            @if (auth.hasSubmittedApplication()) {
+              <a class="sp-btn-secondary" routerLink="/seller/track-application">Track Application</a>
+            }
           </div>
         </div>
       </section>
@@ -803,6 +796,7 @@ const FAQS = [
   `,
 })
 export class SellerAcquisitionComponent {
+  readonly auth = inject(SellerAuthService)
   readonly ArrowRight = ArrowRight
   readonly BadgeCheck = BadgeCheck
   readonly BarChart3 = BarChart3

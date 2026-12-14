@@ -532,8 +532,8 @@
     left: -440px;
     width: 880px;
     height: auto;
-    opacity: 0.22;
-    filter: invert(1) sepia(0.8) saturate(2.5) hue-rotate(355deg);
+    opacity: 0.18;
+    filter: invert(1) grayscale(1) contrast(2.4) brightness(1.05);
     mix-blend-mode: multiply;
     animation: sp-chakra-spin 120s linear infinite;
   }
