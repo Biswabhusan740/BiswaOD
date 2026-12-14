@@ -94,22 +94,45 @@ export class HeroCarouselComponent implements AfterViewInit {
   private readonly destroyRef = inject(DestroyRef)
   private gsapCtx?: gsap.Context
   private autoplayTimer?: number
+  private intersectionObserver?: IntersectionObserver
+  private ambientLightTween?: gsap.core.Tween
+  private topLightTween?: gsap.core.Tween
+  private inViewport = true
   private swipeStart?: { x: number; y: number }
 
   constructor() {
     this.destroyRef.onDestroy(() => {
       window.clearInterval(this.autoplayTimer)
+      this.intersectionObserver?.disconnect()
       this.gsapCtx?.revert()
     })
   }
 
   ngAfterViewInit() {
     this.startAutoplay()
+    const root = this.heroRoot.nativeElement
+    this.intersectionObserver = new IntersectionObserver(([entry]) => {
+      const inViewport = entry.isIntersecting
+      if (this.inViewport === inViewport) return
+
+      this.inViewport = inViewport
+      if (inViewport) {
+        this.ambientLightTween?.resume()
+        this.topLightTween?.resume()
+        this.startAutoplay()
+      } else {
+        window.clearInterval(this.autoplayTimer)
+        this.autoplayTimer = undefined
+        this.ambientLightTween?.pause()
+        this.topLightTween?.pause()
+      }
+    })
+    this.intersectionObserver.observe(root)
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const root = this.heroRoot.nativeElement
     this.gsapCtx = gsap.context(() => {
-      gsap.to('.ambient-light', {
+      this.ambientLightTween = gsap.to('.ambient-light', {
         opacity: 0.65,
         scale: 1.08,
         duration: 6,
@@ -118,7 +141,7 @@ export class HeroCarouselComponent implements AfterViewInit {
         ease: 'sine.inOut',
       })
 
-      gsap.to('.top-light', {
+      this.topLightTween = gsap.to('.top-light', {
         opacity: 0.35,
         x: 25,
         duration: 8,

@@ -1,25 +1,39 @@
 import type { Routes } from '@angular/router'
-import { SellerAcquisitionComponent } from './features/seller-portal/seller-acquisition.component'
-import { ApplicationTrackerComponent } from './features/seller-portal/application-tracker/application-tracker.component'
-import { StorageShippingComponent } from './features/seller-portal/storage-shipping.component'
-import { ProductDetailPageComponent } from './features/product-details/product-detail-page.component'
-import { ProductListingPageComponent } from './features/product-listing/product-listing-page.component'
 import { HomePageComponent } from './features/home/home-page.component'
 import { MarketplaceShellComponent } from './layout/marketplace-shell.component'
+
+const loadProductListingPage = () =>
+  import('./features/product-listing/product-listing-page.component').then(
+    (m) => m.ProductListingPageComponent
+  )
+
+const loadProductDetailPage = () =>
+  import('./features/product-details/product-detail-page.component').then(
+    (m) => m.ProductDetailPageComponent
+  )
 
 export const APP_ROUTES: Routes = [
   // Seller Portal Module 01 — outside the marketplace shell (before wildcard)
   {
     path: 'become-a-seller',
-    component: SellerAcquisitionComponent,
+    loadComponent: () =>
+      import('./features/seller-portal/seller-acquisition.component').then(
+        (m) => m.SellerAcquisitionComponent
+      ),
   },
   {
     path: 'seller/storage-shipping',
-    component: StorageShippingComponent,
+    loadComponent: () =>
+      import('./features/seller-portal/storage-shipping.component').then(
+        (m) => m.StorageShippingComponent
+      ),
   },
   {
     path: 'seller/track-application',
-    component: ApplicationTrackerComponent,
+    loadComponent: () =>
+      import('./features/seller-portal/application-tracker/application-tracker.component').then(
+        (m) => m.ApplicationTrackerComponent
+      ),
   },
   {
     path: 'seller',
@@ -33,32 +47,32 @@ export const APP_ROUTES: Routes = [
       { path: '', component: HomePageComponent },
 
       // Shop / PLP routes — /shop/:category and /shop/:category/:subcategory
-      { path: 'shop/home-furnishing', component: ProductListingPageComponent },
-      { path: 'shop/:category/:subcategory', component: ProductListingPageComponent },
-      { path: 'shop/:category', component: ProductListingPageComponent },
+      { path: 'shop/home-furnishing', loadComponent: loadProductListingPage },
+      { path: 'shop/:category/:subcategory', loadComponent: loadProductListingPage },
+      { path: 'shop/:category', loadComponent: loadProductListingPage },
 
       // Primary Navigation routes
-      { path: 'men', component: ProductListingPageComponent },
-      { path: 'women', component: ProductListingPageComponent },
-      { path: 'sarees', component: ProductListingPageComponent },
-      { path: 'handicrafts', component: ProductListingPageComponent },
-      { path: 'jewellery', component: ProductListingPageComponent },
-      { path: 'home-living', component: ProductListingPageComponent },
-      { path: 'accessories', component: ProductListingPageComponent },
-      { path: 'odisha-specials', component: ProductListingPageComponent },
-      { path: 'offers', component: ProductListingPageComponent },
+      { path: 'men', loadComponent: loadProductListingPage },
+      { path: 'women', loadComponent: loadProductListingPage },
+      { path: 'sarees', loadComponent: loadProductListingPage },
+      { path: 'handicrafts', loadComponent: loadProductListingPage },
+      { path: 'jewellery', loadComponent: loadProductListingPage },
+      { path: 'home-living', loadComponent: loadProductListingPage },
+      { path: 'accessories', loadComponent: loadProductListingPage },
+      { path: 'odisha-specials', loadComponent: loadProductListingPage },
+      { path: 'offers', loadComponent: loadProductListingPage },
 
       // Category routes — /category/:category and /category/:category/:subcategory
-      { path: 'category/:category/:subcategory', component: ProductListingPageComponent },
-      { path: 'category/:category', component: ProductListingPageComponent },
+      { path: 'category/:category/:subcategory', loadComponent: loadProductListingPage },
+      { path: 'category/:category', loadComponent: loadProductListingPage },
 
       // Products routes (spec-defined /products paths)
-      { path: 'products', component: ProductListingPageComponent },
-      { path: 'products/:category', component: ProductListingPageComponent },
-      { path: 'products/:category/:subcategory', component: ProductListingPageComponent },
+      { path: 'products', loadComponent: loadProductListingPage },
+      { path: 'products/:category', loadComponent: loadProductListingPage },
+      { path: 'products/:category/:subcategory', loadComponent: loadProductListingPage },
 
       // Product Detail Page
-      { path: 'product/:slug', component: ProductDetailPageComponent },
+      { path: 'product/:slug', loadComponent: loadProductDetailPage },
 
       // Stakeholder Directory
       {

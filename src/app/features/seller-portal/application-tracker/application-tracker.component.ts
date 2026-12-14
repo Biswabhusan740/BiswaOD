@@ -142,7 +142,13 @@ const ACTIVITY = [
                 @for (doc of rejectedDocs; track doc.name) {
                   <div class="at-doc-row">
                     <div class="at-doc-thumb at-doc-thumb--pdf">
-                      <img src="/images/odop-checklist-mockup.png" alt="" class="at-doc-thumb-img" />
+                      <img
+                        src="/images/odop-checklist-mockup.webp"
+                        alt=""
+                        class="at-doc-thumb-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <span>PDF</span>
                     </div>
                     <div class="at-doc-info">
@@ -202,7 +208,13 @@ const ACTIVITY = [
                 @for (doc of verifiedDocs; track doc.name) {
                   <li class="at-verified-row">
                     <div class="at-doc-thumb at-doc-thumb--pdf at-doc-thumb--sm">
-                      <img src="/images/odop-checklist-mockup.png" alt="" class="at-doc-thumb-img" />
+                      <img
+                        src="/images/odop-checklist-mockup.webp"
+                        alt=""
+                        class="at-doc-thumb-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <span>PDF</span>
                     </div>
                     <div class="at-verified-info">
@@ -251,7 +263,12 @@ const ACTIVITY = [
 
             <section class="at-agent-card">
               <div class="at-agent-deco" aria-hidden="true">
-                <img src="/assets/track-application/agent-textile.png" alt="" />
+                <img
+                  src="/assets/track-application/agent-textile.webp"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div class="at-agent-body">
                 <div class="at-agent-icon" aria-hidden="true">

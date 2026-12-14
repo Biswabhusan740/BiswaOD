@@ -81,14 +81,15 @@ const REG_STEPS = ['Stakeholder', 'Applicant', 'Verification', 'Business', 'Docu
             <img
               #loginImg
               class="unified-visual-img"
-              src="/images/heritage/odisha-exhibition.jpg"
+              src="/images/heritage/odisha-exhibition.webp"
               alt="Odisha Konark Chakra, Jagannath Temple, terracotta pottery, wooden elephant and Sambalpuri handloom"
               loading="eager"
+              fetchpriority="high"
             />
             <img
               #signupImg
               class="unified-visual-img"
-              src="/images/heritage/odisha-exhibition.jpg"
+              src="/images/heritage/odisha-exhibition.webp"
               alt="Odisha artisans and weavers showcasing traditional crafts"
               loading="eager"
             />
@@ -106,7 +107,7 @@ const REG_STEPS = ['Stakeholder', 'Applicant', 'Verification', 'Business', 'Docu
             alt=""
             aria-hidden="true"
             loading="eager"
-            fetchpriority="high"
+            fetchpriority="low"
           />
 
           <div class="auth-top-row">
@@ -1009,6 +1010,8 @@ export class SellerLoginComponent implements AfterViewInit, OnDestroy {
   readonly otpError = signal<string | null>(null)
   readonly resendCountdown = signal(0)
   private resendTimer: ReturnType<typeof setInterval> | null = null
+  private registrationSubmitTimer: ReturnType<typeof setTimeout> | null = null
+  private loginNavigationTimer: ReturnType<typeof setTimeout> | null = null
   readonly regStep = signal<1 | 2 | 3 | 4 | 5 | 6>(1)
   readonly selectedCategory = signal<RegistrationCategoryId | null>(null)
   readonly signupName = signal('')
@@ -1114,6 +1117,9 @@ export class SellerLoginComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.routeSub?.unsubscribe()
+    if (this.resendTimer !== null) clearInterval(this.resendTimer)
+    if (this.registrationSubmitTimer !== null) clearTimeout(this.registrationSubmitTimer)
+    if (this.loginNavigationTimer !== null) clearTimeout(this.loginNavigationTimer)
     this.ambientTween?.kill()
     this.masterTl?.kill()
   }
@@ -1380,13 +1386,16 @@ export class SellerLoginComponent implements AfterViewInit, OnDestroy {
   }
 
   private startResendTimer(seconds: number): void {
-    if (this.resendTimer) clearInterval(this.resendTimer)
+    if (this.resendTimer !== null) clearInterval(this.resendTimer)
     this.resendCountdown.set(seconds)
     this.resendTimer = setInterval(() => {
       const next = this.resendCountdown() - 1
       if (next <= 0) {
         this.resendCountdown.set(0)
-        if (this.resendTimer) clearInterval(this.resendTimer)
+        if (this.resendTimer !== null) {
+          clearInterval(this.resendTimer)
+          this.resendTimer = null
+        }
       } else {
         this.resendCountdown.set(next)
       }
@@ -1506,7 +1515,8 @@ export class SellerLoginComponent implements AfterViewInit, OnDestroy {
       return
     }
     this.loading.set(true)
-    setTimeout(() => {
+    this.registrationSubmitTimer = setTimeout(() => {
+      this.registrationSubmitTimer = null
       this.loading.set(false)
       const refId = `ODOP-${Math.floor(100000 + Math.random() * 900000)}`
       this.regSubmittedAppId.set(refId)
@@ -1540,7 +1550,8 @@ export class SellerLoginComponent implements AfterViewInit, OnDestroy {
       method: val.includes('@') ? 'email' : 'mobile',
       contactValue: val,
     })
-    setTimeout(() => {
+    this.loginNavigationTimer = setTimeout(() => {
+      this.loginNavigationTimer = null
       this.loading.set(false)
       void this.router.navigate(['/seller/verify'])
     }, 250)

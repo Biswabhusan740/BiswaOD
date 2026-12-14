@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, signal } from '@angu
         class="plp-filter-group-toggle"
         [attr.aria-expanded]="open()"
         [attr.aria-controls]="'filter-group-' + groupId"
-        (click)="open.update(v => !v)"
+        (click)="open.set(!open())"
       >
         <span>{{ label }}</span>
         @if (activeCount > 0) {

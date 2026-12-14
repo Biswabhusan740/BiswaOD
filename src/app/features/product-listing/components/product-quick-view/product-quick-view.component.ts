@@ -95,7 +95,7 @@ import type { PlpProduct } from '../../models/plp.model'
                   [class.is-active]="wishlisted()"
                   [attr.aria-pressed]="wishlisted()"
                   aria-label="Add to wishlist"
-                  (click)="wishlisted.update(v => !v)"
+                  (click)="wishlisted.set(!wishlisted())"
                 >
                   <lucide-icon [img]="Heart" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
                 </button>

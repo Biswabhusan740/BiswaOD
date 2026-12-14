@@ -2197,7 +2197,7 @@ odop-seller-login {
 }
 
 .auth-background {
-  background-image: url('/assets/seller-login/main-background.png');
+  background-image: url('/assets/seller-login/main-background.webp');
   mask-image: none;
   -webkit-mask-image: none;
 }
@@ -2235,7 +2235,7 @@ odop-seller-login {
     content: '';
     position: absolute;
     inset: 0;
-    background: url('/assets/seller-login/main-background.png') center / cover no-repeat;
+    background: url('/assets/seller-login/main-background.webp') center / cover no-repeat;
     opacity: 0.55;
     mix-blend-mode: soft-light;
     pointer-events: none;
