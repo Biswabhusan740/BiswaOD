@@ -1,5 +1,8 @@
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
+import { transformSync } from '@babel/core'
+import { ConsoleLogger, LogLevel, NodeJSFileSystem } from '@angular/compiler-cli'
+import { createEs2015LinkerPlugin } from '@angular/compiler-cli/linker/babel'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -21,6 +24,7 @@ export default defineConfig(({ mode }) => {
       minify: !emitSourcemaps,
     },
     plugins: [
+      angularLinkerPlugin(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
       figmaPublicDirSync(),
@@ -49,6 +53,33 @@ export default defineConfig(({ mode }) => {
     },
   }
 })
+
+function angularLinkerPlugin(): Plugin {
+  const fileSystem = new NodeJSFileSystem()
+  const logger = new ConsoleLogger(LogLevel.warn)
+
+  return {
+    name: 'angular-linker',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!id.includes('/node_modules/') || !code.includes('ɵɵngDeclare')) return null
+
+      const result = transformSync(code, {
+        filename: id,
+        sourceType: 'module',
+        babelrc: false,
+        configFile: false,
+        sourceMaps: true,
+        plugins: [createEs2015LinkerPlugin({ fileSystem, logger, linkerJitMode: true })],
+      })
+
+      if (result === null || result.code === null || result.code === undefined) {
+        throw new Error(`Angular Linker failed to transform ${id}`)
+      }
+      return { code: result.code, map: result.map }
+    },
+  }
+}
 
 type FigmaSiteConfiguration = {
   title?: string
