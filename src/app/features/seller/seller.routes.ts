@@ -13,6 +13,11 @@ export const SELLER_ROUTES: Routes = [
       import('./authentication/seller-login.component').then((m) => m.SellerLoginComponent),
   },
   {
+    path: 'track-application',
+    loadComponent: () =>
+      import('./authentication/track-application.component').then((m) => m.TrackApplicationComponent),
+  },
+  {
     path: '',
     loadComponent: () =>
       import('../seller-portal/portal-shell/seller-portal-shell.component').then(

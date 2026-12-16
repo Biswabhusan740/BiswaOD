@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, HostListener, ViewChild, computed, inject, signal } from '@angular/core'
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { NavigationEnd, Router, RouterLink } from '@angular/router'
+import { BuyerAuthModalService } from '../../shared/services/buyer-auth-modal.service'
+import { CartService } from '../../shared/services/cart.service'
 import { filter } from 'rxjs'
 import {
   Bell,
@@ -53,7 +54,9 @@ export class NavbarComponent {
   readonly Store = Store
   readonly ChevronDown = ChevronDown
   private readonly router = inject(Router)
-  readonly isSellerRoute = signal(this.isSellerUrl(this.router.url))
+  readonly isSellerRoute = signal(
+    this.router.url.startsWith('/become-a-seller') || this.router.url.startsWith('/seller')
+  )
   readonly searchQuery = signal('')
   readonly accountMenuOpen = signal(false)
   readonly activeMegaMenu = signal<MegaMenuKey | null>(null)
@@ -65,15 +68,6 @@ export class NavbarComponent {
 
   @ViewChild('navDialog') private dialog?: InfoDialogComponent
 
-  constructor() {
-    this.router.events
-      .pipe(
-        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-        takeUntilDestroyed(),
-      )
-      .subscribe((event) => this.isSellerRoute.set(this.isSellerUrl(event.urlAfterRedirects)))
-  }
-
   readonly helpDetail =
     'Our help centre is being prepared. For now, explore the category menus or browse the stories and craft guides on this page.'
   readonly accountDetail =
@@ -84,10 +78,6 @@ export class NavbarComponent {
     'The shopping bag is a preview in this experience. Checkout will be available when marketplace payments are connected.'
   readonly languageDetail =
     'English is selected for this preview. Additional language options will be available in the live marketplace.'
-
-  private isSellerUrl(url: string): boolean {
-    return /^\/(?:become-a-seller|seller)(?:\/|$)/.test(url)
-  }
 
   private readonly searchableIndex: readonly SearchResult[] = [
     ...BEST_SELLER_PRODUCTS.map(product => ({
@@ -136,7 +126,14 @@ export class NavbarComponent {
     this.activeMegaMenu.update(active => active === key ? null : key)
   }
 
+  readonly authModal = inject(BuyerAuthModalService)
+  readonly cart = inject(CartService)
+
   toggleAccountMenu(): void {
+    if (!this.authModal.isLoggedIn()) {
+      this.authModal.open()
+      return
+    }
     this.accountMenuOpen.update(open => !open)
     this.activeMegaMenu.set(null)
     this.mobileNavOpen.set(false)

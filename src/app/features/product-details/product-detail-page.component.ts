@@ -2,6 +2,9 @@ import { CurrencyPipe } from '@angular/common'
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ActivatedRoute, Router, RouterLink } from '@angular/router'
+import { CheckoutService } from '../../shared/services/checkout.service'
+import { CartService } from '../../shared/services/cart.service'
+import { BuyerAuthModalService } from '../../shared/services/buyer-auth-modal.service'
 import {
   ArrowRight,
   Check,
@@ -172,6 +175,15 @@ const COLOUR_VARIANTS = [
                     >
                       <lucide-icon [img]="Expand" [size]="18" aria-hidden="true" />
                     </button>
+                    <button
+                      type="button"
+                      class="pdp-media-btn"
+                      [attr.aria-label]="shareCopied() ? 'Link copied' : 'Share product link'"
+                      [title]="shareCopied() ? 'Link copied!' : 'Share'"
+                      (click)="shareProduct(item.title)"
+                    >
+                      <lucide-icon [img]="Share2" [size]="18" aria-hidden="true" />
+                    </button>
                   </div>
                 </div>
 
@@ -194,13 +206,16 @@ const COLOUR_VARIANTS = [
 
               <div class="pdp-title-row">
                 <h1 class="pdp-title">{{ item.title }}</h1>
-                <button type="button" class="pdp-share-btn" (click)="shareProduct(item.title)">
-                  <lucide-icon [img]="Share2" [size]="15" aria-hidden="true" />
-                  <span>{{ shareCopied() ? 'Copied' : 'Share' }}</span>
-                </button>
               </div>
 
-              <p class="pdp-attrs">{{ item.material }} | Handwoven | From {{ item.district }}, Odisha</p>
+              <div class="pdp-attrs-wrap">
+                <p class="pdp-attrs" [class.is-expanded]="descExpanded()">
+                  Handwoven in {{ item.district }}, Odisha using {{ item.material.toLowerCase() }} threads, this authentic ODOP heirloom saree features intricate traditional motifs, a lustrous drape, and fine artisan-finished borders crafted for festive and ceremonial wear.
+                </p>
+                <button type="button" class="pdp-more-btn" (click)="descExpanded.set(!descExpanded())">
+                  {{ descExpanded() ? 'Less' : 'More' }}
+                </button>
+              </div>
 
               @if (item.reviewCount > 0) {
                 <a class="pdp-rating-row" href="#pdp-tabs-section" (click)="activeTab.set('Reviews')">
@@ -212,18 +227,7 @@ const COLOUR_VARIANTS = [
                 </a>
               }
 
-              <div class="pdp-price-block">
-                <div class="pdp-price-row">
-                  <span class="pdp-price">{{ item.price | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span>
-                  @if (item.originalPrice && item.originalPrice > item.price) {
-                    <span class="pdp-mrp">{{ item.originalPrice | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span>
-                    <span class="pdp-discount">{{ discountPct() }}% OFF</span>
-                  }
-                </div>
-                <p class="pdp-tax-note">Inclusive of all taxes</p>
-              </div>
-
-              <!-- Colour Selection -->
+              <!-- Colour Selection (Moved Up) -->
               <div class="pdp-section-block">
                 <p class="pdp-label">Colour: <strong>{{ selectedColour().name }}</strong></p>
                 <div class="pdp-swatches">
@@ -269,6 +273,18 @@ const COLOUR_VARIANTS = [
                 </div>
               </div>
 
+              <!-- Price Block (Moved Down) -->
+              <div class="pdp-price-block">
+                <div class="pdp-price-row">
+                  <span class="pdp-price">{{ item.price | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span>
+                  @if (item.originalPrice && item.originalPrice > item.price) {
+                    <span class="pdp-mrp">{{ item.originalPrice | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span>
+                    <span class="pdp-discount">{{ discountPct() }}% OFF</span>
+                  }
+                </div>
+                <p class="pdp-tax-note">Inclusive of all taxes</p>
+              </div>
+
               <!-- Primary Purchase Actions -->
               <div class="pdp-cta-row">
                 <button type="button" class="pdp-btn-cart" [disabled]="!item.inStock" (click)="handleAddToCart()">
@@ -284,6 +300,24 @@ const COLOUR_VARIANTS = [
 
             <!-- RIGHT (28%): Open Independent Purchase Assistance (No Enclosing Cards) -->
             <aside class="pdp-right-col purchase-assistance" aria-label="Offers and delivery">
+              <!-- Wow Deal: Best Seller Price -->
+              <div class="pdp-wow-deal">
+                <div class="pdp-wow-head">
+                  <span class="pdp-wow-badge">WOW DEAL</span>
+                  <span class="pdp-wow-title">Best Seller Lowest Price</span>
+                </div>
+                <div class="pdp-wow-row">
+                  <div>
+                    <strong class="pdp-wow-seller">{{ item.sellerName || 'Utkal Heritage Crafts' }}</strong>
+                    <span class="pdp-wow-meta">★ {{ item.rating }} · Lowest price among 3 ODOP sellers</span>
+                  </div>
+                  <div class="pdp-wow-price-col">
+                    <strong class="pdp-wow-price">{{ item.price | currency:'INR':'symbol':'1.0-0':'en-IN' }}</strong>
+                    <span class="pdp-wow-tag">Best Price</span>
+                  </div>
+                </div>
+              </div>
+
               <!-- WOW Offers -->
               <section class="pdp-assist-sec">
                 <div class="pdp-assist-head">
@@ -1054,6 +1088,8 @@ const COLOUR_VARIANTS = [
     }
 
     .pdp-seller-link {
+      display: inline-block;
+      margin-bottom: 10px;
       font-size: 15px;
       font-weight: 600;
       color: #6B4F45;
@@ -1292,17 +1328,41 @@ const COLOUR_VARIANTS = [
     .pdp-title-row .pdp-title {
       margin: 0;
       font-family: var(--font-serif, Georgia, 'Playfair Display', serif);
-      font-size: clamp(26px, 2vw, 32px);
+      font-size: clamp(30px, 2.4vw, 38px);
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.22;
       color: #581519;
     }
 
+    .pdp-attrs-wrap {
+      margin: 0 0 6px;
+    }
     .pdp-attrs {
       margin: 0;
       font-size: 14.5px;
+      line-height: 1.5;
       color: #6B4F45;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
+    .pdp-attrs.is-expanded {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+    .pdp-more-btn {
+      margin-top: 2px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #850E19;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pdp-more-btn:hover { text-decoration: underline; }
 
     .pdp-rating-row {
       display: inline-flex;
@@ -1456,6 +1516,63 @@ const COLOUR_VARIANTS = [
 
     .pdp-qty-ctrl button:disabled { opacity: 0.4; cursor: not-allowed; }
     .pdp-qty-ctrl span { font-weight: 600; }
+
+    .pdp-wow-deal {
+      margin: 12px 0 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FFF7DA 0%, #FFEFC2 100%);
+      border: 1px solid #E8CE82;
+    }
+    .pdp-wow-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .pdp-wow-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #850E19;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .pdp-wow-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #581519;
+    }
+    .pdp-wow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pdp-wow-seller {
+      display: block;
+      font-size: 14px;
+      color: #241815;
+    }
+    .pdp-wow-meta {
+      font-size: 12px;
+      color: #59443C;
+    }
+    .pdp-wow-price-col {
+      text-align: right;
+    }
+    .pdp-wow-price {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      color: #581519;
+    }
+    .pdp-wow-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1E4620;
+    }
 
     .pdp-cta-row {
       display: grid;
@@ -1975,6 +2092,9 @@ const COLOUR_VARIANTS = [
 export class ProductDetailPageComponent {
   private readonly route = inject(ActivatedRoute)
   private readonly router = inject(Router)
+  private readonly checkout = inject(CheckoutService)
+  private readonly cart = inject(CartService)
+  private readonly authModal = inject(BuyerAuthModalService)
   private readonly recentlyViewed = inject(RecentlyViewedService)
 
   readonly ArrowRight = ArrowRight
@@ -2020,6 +2140,7 @@ export class ProductDetailPageComponent {
   readonly shareCopied = signal(false)
   readonly selectedColour = signal(COLOUR_VARIANTS[0])
   readonly qty = signal(1)
+  readonly descExpanded = signal(false)
   readonly added = signal(false)
   readonly pinInput = signal('')
   readonly pinStatus = signal('')
@@ -2122,7 +2243,7 @@ export class ProductDetailPageComponent {
           originalPrice: plpMatch.originalPrice,
           rating: plpMatch.rating,
           reviewCount: plpMatch.reviewCount,
-          inStock: !!plpMatch.inStock,
+          inStock: plpMatch.inStock,
           giVerified: !!plpMatch.giVerified,
           isBestseller: !!plpMatch.isBestseller,
           material: plpMatch.material || 'Pure Silk',
@@ -2193,12 +2314,47 @@ export class ProductDetailPageComponent {
   }
 
   handleAddToCart(): void {
+    const p = this.product()
+    if (p) {
+      this.cart.addToCart({
+        id: p.id,
+        slug: p.slug,
+        title: p.title,
+        sellerName: p.sellerName || 'Utkal Heritage Crafts',
+        image: p.images?.[0] || '',
+        price: p.price,
+        originalPrice: p.originalPrice || p.price,
+        rating: p.rating || 4.8,
+        reviewCount: p.reviewCount || 142,
+        material: p.material || 'Pure Silk · Free Size',
+        qty: this.qty(),
+      })
+    }
     this.added.set(true)
     window.setTimeout(() => this.added.set(false), 2000)
   }
 
   handleBuyNow(slug: string): void {
-    this.router.navigate(['/product', slug], { queryParams: { qty: this.qty(), checkout: 'direct' } })
+    if (!this.authModal.isLoggedIn()) {
+      this.authModal.open()
+      return
+    }
+    const p = this.product()
+    if (!p) return
+    this.checkout.startCheckout({
+      id: p.id,
+      slug: p.slug || slug,
+      title: p.title,
+      sellerName: p.sellerName || 'Utkal Heritage Crafts',
+      image: p.images?.[0] || '',
+      price: p.price,
+      originalPrice: p.originalPrice || p.price,
+      rating: p.rating || 4.8,
+      reviewCount: p.reviewCount || 142,
+      material: p.material || 'Pure Silk · Free Size',
+      qty: this.qty(),
+    })
+    this.router.navigate(['/checkout'])
   }
 
   checkPin(): void {

@@ -1,0 +1,1481 @@
+// ── ODOP Seller Dashboard — Luxury Heritage Leather Design System ─────────────
+:root {
+  --leather-highlight: #FFFCF7;
+  --leather-ivory: #F8F2E8;
+  --leather-cream: #F0E5D5;
+  --leather-depth: #E5D3BA;
+
+  --leather-wine-light: #96333A;
+  --leather-wine-medium: #792622;
+  --leather-wine: #581519;
+  --leather-wine-deep: #2C0608;
+
+  --leather-gold: #B88A50;
+  --leather-thread: #D4AA72;
+
+  --leather-text: #1E1210;
+  --leather-muted: #6B4F45;
+
+  --leather-texture-opacity: 0.38;
+  --leather-grain-opacity: 0.28;
+  --leather-noise-opacity: 0.28;
+
+  --leather-bevel: 6px;
+  --leather-radius: 26px;
+  --leather-stitch-inset: 9px;
+}
+
+.odop-leather-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--leather-radius, 26px);
+  border: 1px solid #FFFCF7;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, 0.70), transparent 65%),
+    linear-gradient(145deg, #FFFCF7 0%, #F8F2E8 35%, #F0E5D5 75%, #E5D3BA 100%);
+  box-shadow:
+    0 2px 3px rgba(112, 76, 45, 0.08),
+    3px 7px 14px rgba(112, 76, 45, 0.13),
+    7px 14px 28px rgba(112, 76, 45, 0.07),
+    inset 3px 3px 5px rgba(255, 255, 255, 0.90),
+    inset -4px -5px 8px rgba(184, 138, 80, 0.16);
+  color: var(--leather-text);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/assets/textures/leather/leather-micro-noise.svg');
+    background-repeat: repeat;
+    background-size: 180px 180px;
+    opacity: 0.24;
+    mix-blend-mode: soft-light;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/assets/textures/leather/leather-micro-noise.svg');
+    background-repeat: repeat;
+    background-size: 256px 256px;
+    opacity: var(--leather-noise-opacity, 0.12);
+    mix-blend-mode: soft-light;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .leather-content {
+    position: relative;
+    z-index: 3;
+  }
+}
+
+.leather-stitch {
+  position: absolute;
+  inset: var(--leather-stitch-inset, 9px);
+  border-radius: 19px;
+  border: 1px dashed rgba(157, 118, 75, 0.48);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 1px 1px rgba(112, 76, 45, 0.08);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.odop-leather-burgundy {
+  --leather-texture-opacity: 0.40;
+  --leather-noise-opacity: 0.15;
+  color: #FFF1DC;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.10), transparent 65%),
+    linear-gradient(155deg, #96333A 0%, #792622 30%, #581519 70%, #2C0608 100%);
+  border: 1px solid rgba(184, 138, 80, 0.55);
+  box-shadow:
+    0 3px 5px rgba(44, 6, 8, 0.20),
+    3px 7px 14px rgba(88, 21, 25, 0.18),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.14),
+    inset -3px -4px 6px rgba(44, 6, 8, 0.28);
+}
+
+.sd-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: transparent;
+}
+
+%leather-card {
+  position: relative;
+  isolation: isolate;
+  padding: 22px;
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.72), transparent 55%),
+    linear-gradient(145deg, #FFFCF7 0%, #F8F2E8 48%, #EEE5D6 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 26px;
+  box-shadow:
+    6px 10px 20px rgba(112, 76, 45, 0.14),
+    -4px -4px 10px rgba(255, 255, 255, 0.88),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.96),
+    inset -2px -2px 6px rgba(184, 138, 80, 0.14);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/assets/textures/leather/leather-micro-noise.svg');
+    background-repeat: repeat;
+    background-size: 180px 180px;
+    opacity: 0.24;
+    mix-blend-mode: soft-light;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed rgba(184, 138, 80, 0.26);
+    border-radius: 21px;
+    pointer-events: none;
+  }
+}
+
+.sd-card {
+  @extend %leather-card;
+}
+
+.sd-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: transparent;
+}
+
+.sd-welcome-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sd-portrait-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(145deg, #D4AA72, #B88A50);
+  box-shadow: 3px 5px 12px rgba(112, 76, 45, 0.2);
+  flex-shrink: 0;
+}
+
+.sd-portrait {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.sd-greet {
+  margin: 0 0 2px;
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 700;
+  color: #581519;
+  letter-spacing: -0.5px;
+}
+
+.sd-greet-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: #6B4F45;
+}
+
+.sd-time-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.65), transparent 50%),
+    linear-gradient(145deg, #FFFCF7, #E8D9C5);
+  border: 1px solid rgba(220, 195, 172, 0.65);
+  box-shadow: 3px 4px 10px rgba(112, 76, 45, 0.12), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 600;
+  color: #581519;
+}
+
+.sd-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.sd-bento-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.sd-top-split {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.sd-showcase {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 26px;
+  box-sizing: border-box;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E"),
+    url("/images/artisan-ikat-corner.webp"),
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.55), transparent 55%),
+    linear-gradient(145deg, #F7ECDC 0%, #EFE0CA 48%, #E2CCB0 100%);
+  background-size: auto, 180px, auto, auto;
+  background-position: 0 0, top right, 0 0, 0 0;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+}
+
+.sd-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sd-kpi-card {
+  position: relative;
+  isolation: isolate;
+  min-height: 184px;
+  padding: 22px;
+  background:
+    url('/assets/textures/leather/leather-micro-noise.svg') repeat,
+    linear-gradient(145deg, #FFF9EE 0%, #F5E6CE 52%, #E6CEAA 100%);
+  background-size: 160px 160px, auto;
+  background-blend-mode: soft-light, normal;
+  border: 2px solid #FFFDF9;
+  border-radius: 30px;
+  box-shadow:
+    0 3px 0 rgba(184, 138, 80, 0.45),
+    5px 9px 18px rgba(112, 76, 45, 0.2),
+    -3px -3px 8px rgba(255, 255, 255, 0.85),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.95),
+    inset -3px -4px 7px rgba(164, 120, 72, 0.24);
+  color: #581519;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1.5px dashed rgba(140, 98, 57, 0.55);
+    border-radius: 22px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 64px;
+    height: 64px;
+    background: url('/images/artisan-ikat-corner.webp') no-repeat center / contain;
+    opacity: 0.09;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+.sd-kpi-body {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.sd-kpi-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #6B4F45;
+  letter-spacing: 0.01em;
+}
+
+.sd-kpi-value {
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 700;
+  color: #581519;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.sd-kpi-trend {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6B4F45;
+}
+
+.sd-trend-up {
+  color: #2D5A3D;
+}
+
+.sd-kpi-hint {
+  font-size: 12px;
+  color: #9B7B72;
+}
+
+.sd-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+
+  h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #581519;
+    letter-spacing: -0.3px;
+  }
+}
+
+.sd-card-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #6B4F45;
+}
+
+.sd-link-btn {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #581519;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.sd-showcase .sd-link-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #FFFCF7, #E8D9C5);
+  border: 1px solid rgba(220, 195, 172, 0.75);
+  box-shadow: 3px 4px 8px rgba(140, 98, 57, 0.14), inset 1px 1px 2px #FFFFFF;
+  text-decoration: none;
+}
+
+.sd-prod-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sd-prod-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 6px 12px;
+  border-radius: 20px;
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E"),
+    linear-gradient(145deg, #F8EFE1 0%, #EFE0CA 55%, #E3CEB2 100%);
+  border: 2px solid #FFFCF7;
+  box-shadow:
+    4px 7px 14px rgba(140, 98, 57, 0.16),
+    -3px -3px 8px rgba(255, 255, 255, 0.85),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.96),
+    inset -2px -2px 5px rgba(184, 138, 80, 0.22);
+  text-decoration: none;
+  color: inherit;
+}
+
+.sd-prod-frame {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 3px 4px 10px rgba(112, 76, 45, 0.14);
+  margin-bottom: 4px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+}
+
+.sd-prod-item:hover .sd-prod-frame img {
+  transform: scale(1.03);
+}
+
+.sd-prod-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1E1210;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sd-prod-price {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #581519;
+}
+
+.sd-prod-sales {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #792622 0%, #581519 55%, #400B0E 100%);
+  border: 1px solid rgba(212, 170, 114, 0.45);
+  box-shadow: 2px 3px 6px rgba(88, 21, 25, 0.25), inset 1px 1px 2px rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  font-weight: 600;
+  color: #FFFCF7;
+}
+
+.sd-mid-split {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 18px;
+  min-width: 0;
+}
+
+.sd-seg {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.65), transparent 50%),
+    linear-gradient(145deg, #EDE0CE, #DDD0BC);
+  border: 1px solid rgba(220, 195, 172, 0.5);
+  box-shadow: inset 1px 2px 4px rgba(112, 76, 45, 0.1);
+
+  button {
+    border: 0;
+    background: transparent;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6B4F45;
+    cursor: pointer;
+    transition: background 150ms, color 150ms;
+  }
+}
+
+.sd-seg-active {
+  background: linear-gradient(145deg, #922E35, #581519) !important;
+  color: #FFFCF7 !important;
+  box-shadow: 2px 3px 7px rgba(88, 21, 25, 0.26);
+}
+
+.sd-chart-wrap {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.sd-y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: #9B7B72;
+  text-align: right;
+  padding: 18px 0 22px;
+}
+
+.sd-chart-area {
+  position: relative;
+  padding-top: 28px;
+}
+
+.sd-tooltip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #581519;
+  color: #FFFCF7;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 3px 8px rgba(88, 21, 25, 0.3);
+  z-index: 2;
+
+  strong {
+    font-size: 13px;
+  }
+}
+
+.sd-area-svg {
+  width: 100%;
+  height: 160px;
+  display: block;
+  overflow: visible;
+}
+
+.sd-x-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #9B7B72;
+  margin-top: 5px;
+}
+
+.sd-orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  thead th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #9B7B72;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(184, 138, 80, 0.3);
+  }
+
+  tbody tr {
+    border-bottom: 1px dashed rgba(184, 138, 80, 0.2);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  td {
+    padding: 9px 0;
+    vertical-align: middle;
+  }
+}
+
+.sd-cust-cell,
+.sd-prod-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #1E1210;
+}
+
+.sd-cust-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(184, 138, 80, 0.4);
+  flex-shrink: 0;
+}
+
+.sd-prod-mini {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sd-status-pill {
+  display: inline-flex;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #E5ECD9;
+  color: #2D5A3D;
+
+  &[data-s='Shipped'] {
+    background: #E5ECD9;
+    color: #2D5A3D;
+  }
+
+  &[data-s='Paid'] {
+    background: #E5ECD9;
+    color: #2D5A3D;
+  }
+
+  &[data-s='Processing'] {
+    background: #FFDDA8;
+    color: #8A4F04;
+  }
+
+  &[data-s='Cancelled'] {
+    background: #FBE2D7;
+    color: #B9230B;
+  }
+}
+
+.sd-bento-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sd-insights h3 {
+  margin: 0 0 14px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #581519;
+}
+
+.sd-insight-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6B4F45;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.sd-demo-section {
+  margin-bottom: 14px;
+}
+
+.sd-demo-row {
+  display: grid;
+  grid-template-columns: 50px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.sd-demo-name {
+  color: #533837;
+}
+
+.sd-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #EFE4D4;
+  box-shadow: inset 1px 2px 3px rgba(112, 76, 45, 0.14);
+  overflow: hidden;
+}
+
+.sd-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #922E35, #581519);
+  transition: width 0.6s ease;
+}
+
+.sd-demo-pct {
+  font-size: 12px;
+  color: #581519;
+  text-align: right;
+}
+
+.sd-retention-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px dashed rgba(184, 138, 80, 0.3);
+  border-bottom: 1px dashed rgba(184, 138, 80, 0.3);
+  margin-bottom: 14px;
+}
+
+.sd-ret-num {
+  font-size: 30px;
+  font-weight: 700;
+  color: #581519;
+  margin-top: 4px;
+}
+
+.sd-ring {
+  width: 74px;
+  height: 74px;
+  flex-shrink: 0;
+}
+
+.sd-loc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #1E1210;
+    font-weight: 500;
+  }
+}
+
+.sd-inv-chart {
+  position: relative;
+  margin-top: 4px;
+}
+
+.sd-inv-trendline {
+  position: absolute;
+  inset: 0 0 20px 0;
+  width: 100%;
+  height: calc(100% - 20px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sd-inv-bars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  height: 110px;
+  align-items: flex-end;
+  position: relative;
+  z-index: 1;
+}
+
+.sd-inv-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  justify-content: flex-end;
+
+  span {
+    font-size: 10px;
+    color: #9B7B72;
+    font-weight: 600;
+  }
+}
+
+.sd-inv-bar {
+  width: 100%;
+  border-radius: 10px 10px 6px 6px;
+  background: linear-gradient(180deg, #FFFCF7 0%, #E5D6C3 100%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 3px 4px 8px rgba(112, 76, 45, 0.14), inset 1px 1px 2px rgba(255, 255, 255, 0.95);
+  transition: height 0.5s ease;
+}
+
+.sd-inv-bar--hi {
+  background: linear-gradient(180deg, #A03038 0%, #581519 55%, #2C0608 100%);
+  border-color: rgba(212, 170, 114, 0.4);
+  box-shadow: 3px 5px 12px rgba(88, 21, 25, 0.26), inset 1px 1px 2px rgba(255, 255, 255, 0.22);
+}
+
+.sd-att-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.sd-att-item {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(248, 242, 232, 0.8);
+  border: 1px solid #E5D6C3;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sd-att-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1E1210;
+  line-height: 1.3;
+}
+
+.sd-att-desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: #6B4F45;
+  line-height: 1.5;
+}
+
+.sd-att-cta {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #922E35, #581519);
+  color: #FFFCF7;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 2px 3px 8px rgba(88, 21, 25, 0.26);
+  transition: filter 150ms;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+
+@media (max-width: 1280px) {
+
+  .sd-bento,
+  .sd-top-split {
+    grid-template-columns: 1fr;
+  }
+
+  .sd-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+
+  .sd-mid-split,
+  .sd-att-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sd-prod-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sd-prod-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sd-kpi-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sd-kpi-card,
+  .sd-card {
+    transition: none;
+  }
+
+  .sd-fill,
+  .sd-inv-bar {
+    transition: none;
+  }
+}
+
+/* ── Full-Width Luxury Nappa Ivory Top-Selling Products Showcase ──────────── */
+.sd-showcase {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 28px 30px 30px;
+  box-sizing: border-box;
+  border-radius: 28px;
+  border: 1px solid #FFFCF7;
+  background: linear-gradient(145deg, #fcf5e8 0%, #F8F2E8 55%, #F0E6D7 100%);
+  box-shadow:
+    0 4px 8px rgba(112, 76, 45, 0.06),
+    0 12px 24px rgba(112, 76, 45, 0.09),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.9),
+    inset -1px -2px 3px rgba(184, 138, 80, 0.1);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-radial-gradient(circle at 17% 32%, rgba(112, 76, 45, 0.28) 0, rgba(112, 76, 45, 0.28) 1px, transparent 1px, transparent 4px),
+      repeating-radial-gradient(circle at 83% 68%, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0.45) 1px, transparent 1px, transparent 5px);
+    background-size: 7px 7px, 9px 9px;
+    opacity: 0.25;
+    mix-blend-mode: soft-light;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/assets/textures/leather/leather-micro-noise.svg');
+    background-repeat: repeat;
+    background-size: 180px 180px;
+    opacity: 0.24;
+    mix-blend-mode: soft-light;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 0.75px solid rgba(184, 138, 80, 0.25);
+    border-radius: 22px;
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+.sd-showcase-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.sd-showcase-title {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #581519;
+}
+
+.sd-gold-divider {
+  display: block;
+  width: 130px;
+  height: 10px;
+  margin-top: 8px;
+}
+
+.sd-top5-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #FFFCF7, #F0E6D7);
+  border: 1px solid rgba(184, 138, 80, 0.4);
+  box-shadow: 0 2px 6px rgba(112, 76, 45, 0.08), inset 1px 1px 2px #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #581519;
+  text-decoration: none;
+}
+
+.sd-showcase .sd-prod-strip {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.sd-showcase .sd-prod-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  padding: 8px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #FFFCF7 0%, #F8F2E8 65%, #F0E6D7 100%);
+  border: 1px solid #FFFCF7;
+  box-shadow:
+    0 2px 3px rgba(112, 76, 45, 0.06),
+    0 7px 14px rgba(112, 76, 45, 0.1),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.95),
+    inset -1px -2px 3px rgba(184, 138, 80, 0.12);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-radial-gradient(circle at 17% 32%, rgba(112, 76, 45, 0.28) 0, rgba(112, 76, 45, 0.28) 1px, transparent 1px, transparent 4px),
+      repeating-radial-gradient(circle at 83% 68%, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0.45) 1px, transparent 1px, transparent 5px);
+    background-size: 7px 7px, 9px 9px;
+    opacity: 0.12;
+    mix-blend-mode: soft-light;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &:hover {
+    transform: translateY(-3px) scale(1.015);
+  }
+}
+
+.sd-showcase .sd-prod-frame {
+  width: 100%;
+  height: 205px;
+  aspect-ratio: auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #FFFCF7;
+  box-shadow: 0 3px 8px rgba(112, 76, 45, 0.1);
+  box-sizing: border-box;
+  margin-bottom: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.sd-showcase .sd-prod-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 10px 10px;
+}
+
+.sd-showcase .sd-prod-name {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #1E1210;
+  line-height: 1.35;
+  min-height: 45px;
+}
+
+.sd-showcase .sd-prod-price {
+  margin-top: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #581519;
+  font-variant-numeric: tabular-nums;
+}
+
+.sd-showcase .sd-prod-sales {
+  --leather-grain-opacity: 0.37;
+  --leather-noise-opacity: 0.4;
+  --leather-bevel: 11px;
+  position: relative;
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 0 14px;
+  height: 34px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--leather-bevel);
+  background:
+    repeating-radial-gradient(circle at 20% 30%, rgba(255, 255, 255, var(--leather-grain-opacity)) 0, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 4px),
+    linear-gradient(160deg, #792622, #581519 60%, #400B0E 100%);
+  border: 1px solid rgba(184, 138, 80, 0.65);
+  box-shadow:
+    0 2px 4px rgba(88, 21, 25, var(--leather-noise-opacity)),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+  font-weight: 600;
+  color: #F8E4BF;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/assets/textures/leather/leather-micro-noise.svg');
+    background-repeat: repeat;
+    background-size: 180px 180px;
+    opacity: 0.24;
+    mix-blend-mode: soft-light;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 1px dashed rgba(212, 170, 114, 0.45);
+    border-radius: calc(var(--leather-bevel) - 2px);
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .sd-showcase .sd-prod-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .sd-showcase .sd-prod-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── Physical Ivory Leather KPI Cards ────────────────────────────────────── */
+.leather-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 184px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 28px;
+  border: 2px solid #e8d2b4;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(255, 249, 238, 0.95), transparent 65%),
+    linear-gradient(135deg, #f9eedc 0%, #f4e4cc 45%, #e9d2b2 100%);
+  box-shadow:
+    0 3px 5px rgba(91, 54, 25, 0.10),
+    0 12px 24px rgba(91, 54, 25, 0.14),
+    0 24px 40px rgba(91, 54, 25, 0.06),
+    inset 3px 3px 5px #fff9ee,
+    inset -3px -4px 6px #c5a47c,
+    inset 0 0 0 5px rgba(255, 249, 238, 0.45);
+  transition: transform 240ms ease, box-shadow 240ms ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: url('/assets/textures/leather-grain.svg');
+    background-size: 180px 180px;
+    opacity: 0.18;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: url('/assets/textures/leather-micro.svg');
+    background-size: 140px 140px;
+    opacity: 0.07;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .leather-stitch {
+    position: absolute;
+    inset: 9px;
+    width: calc(100% - 18px);
+    height: calc(100% - 18px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .metric-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #581519;
+    margin: 0;
+  }
+
+  .metric-value {
+    font-size: clamp(28px, 2.4vw, 42px);
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.8px;
+    color: #581519;
+    margin: 8px 0;
+  }
+
+  .metric-description {
+    font-size: 14px;
+    color: #6b4f45;
+    margin: 0;
+  }
+
+  .growth-badge {
+    align-self: flex-start;
+    padding: 7px 14px;
+    border-radius: 30px;
+    color: #2d5a3d;
+    font-weight: 600;
+    background: linear-gradient(145deg, #f1f0dc, #dcdcc1);
+    box-shadow:
+      inset 1px 1px 2px #fffdf1,
+      inset -1px -2px 3px #b8b99c,
+      0 3px 6px #5a46251a;
+  }
+}
+
+.leather-card.is-actionable:hover { transform: translateY(-2px); }
+.leather-card.is-actionable:active { transform: translateY(1px) scale(0.985); }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leather-card { transition: none; }
+}
+
+/* ── Physical Ivory Leather KPI Cards ────────────────────────────────────── */
+.leather-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 184px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 28px;
+  border: 2px solid #e8d2b4;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(255, 249, 238, 0.95), transparent 65%),
+    linear-gradient(135deg, #f9eedc 0%, #f4e4cc 45%, #e9d2b2 100%);
+  box-shadow:
+    0 3px 5px rgba(91, 54, 25, 0.10),
+    0 12px 24px rgba(91, 54, 25, 0.14),
+    0 24px 40px rgba(91, 54, 25, 0.06),
+    inset 3px 3px 5px #fff9ee,
+    inset -3px -4px 6px #c5a47c,
+    inset 0 0 0 5px rgba(255, 249, 238, 0.45);
+  transition: transform 240ms ease, box-shadow 240ms ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: url('/assets/textures/leather-grain.svg');
+    background-size: 180px 180px;
+    opacity: 0.18;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: url('/assets/textures/leather-micro.svg');
+    background-size: 140px 140px;
+    opacity: 0.07;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .leather-stitch {
+    position: absolute;
+    inset: 9px;
+    width: calc(100% - 18px);
+    height: calc(100% - 18px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .metric-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #581519;
+    margin: 0;
+  }
+
+  .metric-value {
+    font-size: clamp(28px, 2.4vw, 42px);
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.8px;
+    color: #581519;
+    margin: 8px 0;
+  }
+
+  .metric-description {
+    font-size: 14px;
+    color: #6b4f45;
+    margin: 0;
+  }
+
+  .growth-badge {
+    align-self: flex-start;
+    padding: 7px 14px;
+    border-radius: 30px;
+    color: #2d5a3d;
+    font-weight: 600;
+    background: linear-gradient(145deg, #f1f0dc, #dcdcc1);
+    box-shadow:
+      inset 1px 1px 2px #fffdf1,
+      inset -1px -2px 3px #b8b99c,
+      0 3px 6px #5a46251a;
+  }
+}
+
+.leather-card.is-actionable:hover { transform: translateY(-2px); }
+.leather-card.is-actionable:active { transform: translateY(1px) scale(0.985); }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leather-card { transition: none; }
+}
+
+/* ── Real Leather Grain & Saddle Stitching for All Other Dashboard Cards ─── */
+.sd-card {
+  position: relative;
+  isolation: isolate;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(255, 249, 238, 0.95), transparent 65%),
+    linear-gradient(135deg, #f9eedc 0%, #f4e4cc 45%, #e9d2b2 100%);
+  border: 2px solid #e8d2b4;
+  border-radius: 28px;
+  box-shadow:
+    0 3px 5px rgba(91, 54, 25, 0.10),
+    0 12px 24px rgba(91, 54, 25, 0.14),
+    inset 3px 3px 5px #fff9ee,
+    inset -3px -4px 6px #c5a47c;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      url('/assets/textures/ivory-leather.jpg'),
+      url('/assets/textures/micro-grain.svg');
+    background-repeat: repeat, repeat;
+    background-size: 180px 180px, 140px 140px;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border: 1.5px dashed rgba(156, 117, 72, 0.52);
+    border-radius: 20px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* ── 3-Column Row 2 Layout (Sales Performance | Recent Orders | Attention) ─ */
+.sd-bento {
+  grid-template-columns: 1fr !important;
+}
+
+.sd-mid-split--3col {
+  grid-template-columns: 1.25fr 1.2fr 1fr !important;
+  align-items: stretch;
+}
+
+.sd-att-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sd-att-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 252, 247, 0.55);
+  border: 1px solid rgba(184, 138, 80, 0.28);
+}
+
+@media (max-width: 1180px) {
+  .sd-mid-split--3col {
+    grid-template-columns: 1fr !important;
+  }
+}

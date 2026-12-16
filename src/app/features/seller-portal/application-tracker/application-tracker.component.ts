@@ -1,8 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core'
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
-import { NavigationEnd, Router, RouterLink } from '@angular/router'
-import { filter } from 'rxjs'
-import { SellerAuthService } from '../../seller/authentication/seller-auth.service'
+import { ChangeDetectionStrategy, Component, OnDestroy, inject, signal } from '@angular/core'
+import { RouterLink } from '@angular/router'
+import { SellerPortalService } from '../services/seller-portal.service'
 
 interface TrackDoc {
   name: string
@@ -52,7 +50,7 @@ const ACTIVITY = [
       <div class="at-brand-bar">
         <div class="at-container at-brand-row">
           <div class="at-brand">
-            <img src="/images/odop-logo.webp" alt="ODOP Odisha — One District One Product" style="height: 44px; width: auto;" />
+            <img src="/images/odop-logo.png" alt="ODOP Odisha — One District One Product" style="height: 44px; width: auto;" />
           </div>
           <a class="at-back-link" routerLink="/become-a-seller">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>
@@ -72,13 +70,57 @@ const ACTIVITY = [
           <span class="at-divider-line"></span>
         </div>
 
+        @if (verificationPhase() === 'activated') {
+          <section
+            style="background:#FFFCF7;border:1px solid #DDD0BC;border-radius:18px;padding:36px 28px;text-align:center;max-width:620px;margin:0 auto 28px;"
+            aria-label="Account Approved"
+          >
+            <div style="width:68px;height:68px;border-radius:50%;background:#E5ECD9;color:#23633A;display:inline-flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:14px;">
+              ✓
+            </div>
+            <p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#B88A50;letter-spacing:0.04em;text-transform:uppercase;">
+              Happy Selling! 😊
+            </p>
+            <h2 style="margin:0 0 10px;font-family:var(--font-serif,Georgia,serif);font-size:32px;color:#581519;">
+              Your Account Is Approved!
+            </h2>
+            <p style="margin:0 0 22px;font-size:15px;color:#6B4F45;line-height:1.55;">
+              Congratulations, <strong>{{ portal.profile().name }}</strong>! Your seller account is now active.
+              It's time to showcase your craft and grow your business with ODOP.
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:#F8F2E8;border:1px solid #EEE5D6;border-radius:12px;padding:14px;margin-bottom:24px;text-align:left;">
+              <div>
+                <div style="font-size:11px;color:#6B4F45;text-transform:uppercase;font-weight:700;">Seller ID</div>
+                <div style="font-size:14px;font-weight:700;color:#1E1210;">{{ portal.profile().sellerId }}</div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#6B4F45;text-transform:uppercase;font-weight:700;">Application Ref</div>
+                <div style="font-size:14px;font-weight:700;color:#1E1210;">{{ refNumber }}</div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#6B4F45;text-transform:uppercase;font-weight:700;">Account Status</div>
+                <div style="font-size:14px;font-weight:700;color:#23633A;">● Active</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+              <a routerLink="/seller/dashboard" style="display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 24px;border-radius:10px;background:#581519;color:#FFFCF7;font-weight:600;text-decoration:none;">
+                Start Selling →
+              </a>
+              <a routerLink="/seller/dashboard" style="display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:10px;border:1px solid #DDD0BC;background:#FFFCF7;color:#581519;font-weight:600;text-decoration:none;">
+                Explore Our Seller Portal
+              </a>
+            </div>
+            <a routerLink="/" style="font-size:13px;color:#6B4F45;text-decoration:underline;">Return to Homepage</a>
+          </section>
+        }
+
         <div class="at-layout">
           <div class="at-left">
             <section class="at-ref-bar" aria-label="Application reference and status">
               <div class="at-ref-block">
                 <p class="at-ref-label">Application Reference Number</p>
                 <div class="at-ref-row">
-                  <p class="at-ref-number">{{ refNumber() }}</p>
+                  <p class="at-ref-number">{{ refNumber }}</p>
                   <button
                     type="button"
                     class="at-copy-btn"
@@ -106,7 +148,7 @@ const ACTIVITY = [
               <div class="at-progress-track" aria-hidden="true">
                 <div class="at-progress-fill"></div>
               </div>
-              @for (step of stages; track step; let i = $index) {
+              @for (step of stages(); track step.label[0]; let i = $index) {
                 <div class="at-step" [class.at-step--done]="step.done" [class.at-step--active]="step.active" [attr.aria-current]="step.active ? 'step' : null">
                   <div class="at-step-marker">
                     @if (step.done) {
@@ -139,16 +181,10 @@ const ACTIVITY = [
               </header>
 
               <div class="at-doc-card-wrap">
-                @for (doc of rejectedDocs; track doc.name) {
+                @for (doc of rejectedDocs(); track doc.name) {
                   <div class="at-doc-row">
                     <div class="at-doc-thumb at-doc-thumb--pdf">
-                      <img
-                        src="/images/odop-checklist-mockup.webp"
-                        alt=""
-                        class="at-doc-thumb-img"
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      <img src="/images/odop-checklist-mockup.png" alt="" class="at-doc-thumb-img" />
                       <span>PDF</span>
                     </div>
                     <div class="at-doc-info">
@@ -164,11 +200,17 @@ const ACTIVITY = [
                       </div>
                       @if (doc.remark) {
                         <p class="at-remark">
-                          @if (!uploadedFile()) {
+                          @if (verificationPhase() === 'idle') {
                             <strong class="at-remark-label">Verification Remark:</strong>
                             {{ doc.remark }}
+                          } @else if (verificationPhase() === 'uploading') {
+                            <strong>Uploading {{ uploadedFile() }}...</strong> ({{ uploadProgress() }}%)
+                          } @else if (verificationPhase() === 'uploaded') {
+                            <strong>{{ uploadedFile() }}</strong> uploaded successfully. Preparing departmental review...
+                          } @else if (verificationPhase() === 'under_review') {
+                            <strong>{{ uploadedFile() }}</strong> is Under Review by the Puri District Nodal Officer...
                           } @else {
-                            <strong>{{ uploadedFile() }}</strong> is selected locally. It hasn't been sent to a reviewer.
+                            <strong>{{ uploadedFile() }}</strong> has been verified.
                           }
                         </p>
                       }
@@ -205,16 +247,10 @@ const ACTIVITY = [
                 </div>
               </header>
               <ul class="at-verified-list">
-                @for (doc of verifiedDocs; track doc.name) {
+                @for (doc of verifiedDocs(); track doc.name) {
                   <li class="at-verified-row">
                     <div class="at-doc-thumb at-doc-thumb--pdf at-doc-thumb--sm">
-                      <img
-                        src="/images/odop-checklist-mockup.webp"
-                        alt=""
-                        class="at-doc-thumb-img"
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      <img src="/images/odop-checklist-mockup.png" alt="" class="at-doc-thumb-img" />
                       <span>PDF</span>
                     </div>
                     <div class="at-verified-info">
@@ -263,12 +299,7 @@ const ACTIVITY = [
 
             <section class="at-agent-card">
               <div class="at-agent-deco" aria-hidden="true">
-                <img
-                  src="/assets/track-application/agent-textile.webp"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
+                <img src="/assets/track-application/agent-textile.png" alt="" />
               </div>
               <div class="at-agent-body">
                 <div class="at-agent-icon" aria-hidden="true">
@@ -331,15 +362,15 @@ const ACTIVITY = [
           </div>
           <div class="at-dialog-body">
             @if (dialog() === 'agent') {
-              <p>Contact the seller support team for help with your documents. Include your reference number, <strong>{{ refNumber() }}</strong>.</p>
-              <a class="at-primary-btn" [href]="'mailto:support@odopodisha.in?subject=Application%20support%3A%20' + refNumber()">Email seller support</a>
+              <p>Contact the seller support team for help with your documents. Include your reference number, <strong>{{ refNumber }}</strong>.</p>
+              <a class="at-primary-btn" href="mailto:support@odopodisha.in?subject=Application%20support%3A%20ODOP-360194">Email seller support</a>
               <a class="at-outline-btn at-outline-btn--full" href="tel:+916741234567">Call +91 674-1234567</a>
             } @else if (dialog() === 'status') {
               <span class="at-badge at-badge--action">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="at-badge-icon" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
                 {{ uploadedFile() ? 'Under Review' : 'Action Required' }}
               </span>
-              <p><strong>{{ refNumber() }}</strong> · Departmental Review</p>
+              <p><strong>{{ refNumber }}</strong> · Departmental Review</p>
               <p class="at-dialog-muted">{{ uploadedFile() ? 'Your replacement is selected in this session only.' : 'Bank Account Proof still needs to be re-uploaded.' }} This is a prototype and does not fetch live status.</p>
             } @else {
               <span class="at-badge at-badge--verified">
@@ -354,32 +385,29 @@ const ACTIVITY = [
     }
   `,
 })
-export class ApplicationTrackerComponent {
-  private readonly router = inject(Router)
-  private readonly auth = inject(SellerAuthService)
-  readonly refNumber = signal(this.resolveReference(this.router.url))
-  readonly stages = STAGE_STEPS
-  readonly rejectedDocs = REJECTED_DOCS
-  readonly verifiedDocs = VERIFIED_DOCS
-  readonly activity = ACTIVITY
+export class ApplicationTrackerComponent implements OnDestroy {
+  readonly portal = inject(SellerPortalService)
+  readonly refNumber = 'ODOP-360194'
+  readonly demoVerificationMode = true
+
+  readonly stages = signal(STAGE_STEPS)
+  readonly rejectedDocs = signal<TrackDoc[]>(REJECTED_DOCS)
+  readonly verifiedDocs = signal<TrackDoc[]>(VERIFIED_DOCS)
+  readonly activity = signal(ACTIVITY)
 
   readonly uploadedFile = signal<string>('')
   readonly uploadError = signal('')
+  readonly uploadProgress = signal(0)
+  readonly verificationPhase = signal<
+    'idle' | 'uploading' | 'uploaded' | 'under_review' | 'verified' | 'approved' | 'activated'
+  >('idle')
   readonly copyMsg = signal('')
   readonly dialog = signal<string | null>(null)
 
-  constructor() {
-    this.router.events
-      .pipe(
-        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-        takeUntilDestroyed(),
-      )
-      .subscribe((event) => this.refNumber.set(this.resolveReference(event.urlAfterRedirects)))
-  }
+  private timers: ReturnType<typeof setTimeout>[] = []
 
-  private resolveReference(url: string): string {
-    const ref = this.router.parseUrl(url).queryParams['ref']
-    return (typeof ref === 'string' && ref) || this.auth.sellerApplication()?.referenceId || 'ODOP-360194'
+  ngOnDestroy() {
+    this.timers.forEach((t) => clearTimeout(t))
   }
 
   dialogTitle() {
@@ -390,10 +418,10 @@ export class ApplicationTrackerComponent {
 
   async copyRef() {
     try {
-      await navigator.clipboard.writeText(this.refNumber())
+      await navigator.clipboard.writeText(this.refNumber)
       this.copyMsg.set('Reference number copied.')
     } catch {
-      this.copyMsg.set(`Copy unavailable. Use ${this.refNumber()}.`)
+      this.copyMsg.set(`Copy unavailable. Use ${this.refNumber}.`)
     }
     setTimeout(() => this.copyMsg.set(''), 3000)
   }
@@ -407,8 +435,70 @@ export class ApplicationTrackerComponent {
       this.uploadError.set('Choose a PDF, JPG or PNG file of 5 MB or less.')
       return
     }
+    if (this.verificationPhase() !== 'idle') return
+
     this.uploadError.set('')
     this.uploadedFile.set(file.name)
+    this.verificationPhase.set('uploading')
+    this.uploadProgress.set(25)
+
+    if (!this.demoVerificationMode) return
+
+    this.timers.push(setTimeout(() => this.uploadProgress.set(70), 300))
+    this.timers.push(
+      setTimeout(() => {
+        this.uploadProgress.set(100)
+        this.verificationPhase.set('uploaded')
+      }, 700)
+    )
+    this.timers.push(
+      setTimeout(() => {
+        this.verificationPhase.set('under_review')
+        this.activity.update((list) => [
+          { label: `Replacement Bank Proof (${file.name}) under review`, date: 'Just now', active: true },
+          ...list.map((a) => ({ ...a, active: false })),
+        ])
+      }, 1400)
+    )
+    this.timers.push(
+      setTimeout(() => {
+        this.verificationPhase.set('verified')
+        this.rejectedDocs.set([])
+        this.verifiedDocs.update((docs) => [
+          ...docs,
+          {
+            name: 'Bank Account Proof',
+            description: `Verified (${file.name})`,
+            status: 'verified',
+          },
+        ])
+      }, 2400)
+    )
+    this.timers.push(
+      setTimeout(() => {
+        this.verificationPhase.set('approved')
+        this.stages.set(STAGE_STEPS.map((s) => ({ ...s, done: true, active: false })))
+      }, 3100)
+    )
+    this.timers.push(
+      setTimeout(() => {
+        this.verificationPhase.set('activated')
+        this.portal.activateSellerAccount()
+        this.portal.notifications.update((list) => [
+          {
+            id: `ntf-approved-${Date.now()}`,
+            title: 'Your seller account is approved!',
+            message:
+              'Congratulations! Your ODOP seller account is now active. You can start listing your products and grow your business with ODOP.',
+            time: 'Just now',
+            read: false,
+            category: 'Application',
+            route: '/seller/dashboard',
+          },
+          ...list,
+        ])
+      }, 3700)
+    )
   }
 
   viewDoc(name: string) {

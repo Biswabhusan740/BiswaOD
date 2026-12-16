@@ -43,7 +43,7 @@ import { SellerPortalService } from '../services/seller-portal.service';
         </div>
 
         <nav class="ps-nav" aria-label="Primary navigation">
-          @for (item of navItems; track item.label) {
+          @for (item of navItems; track item.route) {
             <a [routerLink]="item.route" routerLinkActive="active" class="ps-nav-item">
               <lucide-icon [img]="item.icon" [size]="16" />
               <span>{{ item.label }}</span>

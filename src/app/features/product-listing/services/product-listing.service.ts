@@ -104,7 +104,7 @@ export class ProductListingService {
           p.pattern,
           p.fabric,
           p.description,
-          ...p.tags,
+          ...(p.tags ?? []),
           p.giVerified ? 'GI tagged' : '',
         ]
           .filter(Boolean)

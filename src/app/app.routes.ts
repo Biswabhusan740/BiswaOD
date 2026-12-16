@@ -12,6 +12,15 @@ const loadProductDetailPage = () =>
     (m) => m.ProductDetailPageComponent
   )
 
+const loadCartPage = () =>
+  import('./features/cart/cart-page.component').then((m) => m.CartPageComponent)
+
+const loadCheckoutPage = () =>
+  import('./features/checkout/checkout-page.component').then((m) => m.CheckoutPageComponent)
+
+const loadMyOrdersPage = () =>
+  import('./features/orders/my-orders.component').then((m) => m.MyOrdersComponent)
+
 export const APP_ROUTES: Routes = [
   // Seller Portal Module 01 — outside the marketplace shell (before wildcard)
   {
@@ -78,6 +87,11 @@ export const APP_ROUTES: Routes = [
 
       // Product Detail Page
       { path: 'product/:slug', loadComponent: loadProductDetailPage },
+
+      // Buyer commerce routes
+      { path: 'cart', loadComponent: loadCartPage },
+      { path: 'checkout', loadComponent: loadCheckoutPage },
+      { path: 'orders', loadComponent: loadMyOrdersPage },
 
       // Stakeholder Directory
       {

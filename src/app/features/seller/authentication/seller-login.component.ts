@@ -81,15 +81,14 @@ const REG_STEPS = ['Stakeholder', 'Applicant', 'Verification', 'Business', 'Docu
             <img
               #loginImg
               class="unified-visual-img"
-              src="/images/heritage/odisha-exhibition.webp"
+              src="/images/heritage/odisha-exhibition.jpg"
               alt="Odisha Konark Chakra, Jagannath Temple, terracotta pottery, wooden elephant and Sambalpuri handloom"
               loading="eager"
-              fetchpriority="high"
             />
             <img
               #signupImg
               class="unified-visual-img"
-              src="/images/heritage/odisha-exhibition.webp"
+              src="/images/heritage/odisha-exhibition.jpg"
               alt="Odisha artisans and weavers showcasing traditional crafts"
               loading="eager"
             />
@@ -102,28 +101,16 @@ const REG_STEPS = ['Stakeholder', 'Applicant', 'Verification', 'Business', 'Docu
         <!-- Persistent Authentication Panel -->
         <section #authPanel class="unified-auth-panel" aria-labelledby="unified-auth-heading">
           <img
-            class="auth-corner-ornament"
-            [class.auth-corner-ornament--signup]="authMode() === 'signup'"
-            src="/images/heritage/seller-auth-ornament.webp"
+            class="auth-deco-chakra"
+            src="/assets/seller-login/konark-chakra-gold.png"
             alt=""
             aria-hidden="true"
             loading="eager"
-            fetchpriority="low"
-            decoding="async"
-          />
-
-          <img
-            class="heritage-watermark"
-            src="/images/artisan-temple-sketch.webp"
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            fetchpriority="low"
           />
 
           <div class="auth-top-row">
             <a class="auth-logo" routerLink="/become-a-seller" aria-label="ODOP Odisha">
-              <img src="/images/odop-logo.webp" alt="ODOP Odisha — One District One Product" />
+              <img src="/images/odop-logo.png" alt="ODOP Odisha — One District One Product" />
             </a>
 
             <div class="auth-lang-switch" role="group" aria-label="Language selector">
@@ -597,7 +584,7 @@ const REG_STEPS = ['Stakeholder', 'Applicant', 'Verification', 'Business', 'Docu
                       ·
                       <a
                         class="auth-mode-trigger"
-                        href="/docs/ODOP_Seller_Registration_Checklist.pdf"
+                        href="/assets/docs/ODOP_Seller_Registration_Checklist.pdf"
                         download="ODOP_Seller_Registration_Checklist.pdf"
                       >
                         Download Checklist
@@ -1021,8 +1008,6 @@ export class SellerLoginComponent implements AfterViewInit, OnDestroy {
   readonly otpError = signal<string | null>(null)
   readonly resendCountdown = signal(0)
   private resendTimer: ReturnType<typeof setInterval> | null = null
-  private registrationSubmitTimer: ReturnType<typeof setTimeout> | null = null
-  private loginNavigationTimer: ReturnType<typeof setTimeout> | null = null
   readonly regStep = signal<1 | 2 | 3 | 4 | 5 | 6>(1)
   readonly selectedCategory = signal<RegistrationCategoryId | null>(null)
   readonly signupName = signal('')
@@ -1128,9 +1113,6 @@ export class SellerLoginComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.routeSub?.unsubscribe()
-    if (this.resendTimer !== null) clearInterval(this.resendTimer)
-    if (this.registrationSubmitTimer !== null) clearTimeout(this.registrationSubmitTimer)
-    if (this.loginNavigationTimer !== null) clearTimeout(this.loginNavigationTimer)
     this.ambientTween?.kill()
     this.masterTl?.kill()
   }
@@ -1397,16 +1379,13 @@ export class SellerLoginComponent implements AfterViewInit, OnDestroy {
   }
 
   private startResendTimer(seconds: number): void {
-    if (this.resendTimer !== null) clearInterval(this.resendTimer)
+    if (this.resendTimer) clearInterval(this.resendTimer)
     this.resendCountdown.set(seconds)
     this.resendTimer = setInterval(() => {
       const next = this.resendCountdown() - 1
       if (next <= 0) {
         this.resendCountdown.set(0)
-        if (this.resendTimer !== null) {
-          clearInterval(this.resendTimer)
-          this.resendTimer = null
-        }
+        if (this.resendTimer) clearInterval(this.resendTimer)
       } else {
         this.resendCountdown.set(next)
       }
@@ -1526,8 +1505,7 @@ export class SellerLoginComponent implements AfterViewInit, OnDestroy {
       return
     }
     this.loading.set(true)
-    this.registrationSubmitTimer = setTimeout(() => {
-      this.registrationSubmitTimer = null
+    setTimeout(() => {
       this.loading.set(false)
       const refId = `ODOP-${Math.floor(100000 + Math.random() * 900000)}`
       this.regSubmittedAppId.set(refId)
@@ -1561,8 +1539,7 @@ export class SellerLoginComponent implements AfterViewInit, OnDestroy {
       method: val.includes('@') ? 'email' : 'mobile',
       contactValue: val,
     })
-    this.loginNavigationTimer = setTimeout(() => {
-      this.loginNavigationTimer = null
+    setTimeout(() => {
       this.loading.set(false)
       void this.router.navigate(['/seller/verify'])
     }, 250)

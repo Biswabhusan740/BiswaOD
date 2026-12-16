@@ -2197,7 +2197,7 @@ odop-seller-login {
 }
 
 .auth-background {
-  background-image: url('/assets/seller-login/main-background.webp');
+  background-image: url('/assets/seller-login/main-background.png');
   mask-image: none;
   -webkit-mask-image: none;
 }
@@ -2235,7 +2235,7 @@ odop-seller-login {
     content: '';
     position: absolute;
     inset: 0;
-    background: url('/assets/seller-login/main-background.webp') center / cover no-repeat;
+    background: url('/assets/seller-login/main-background.png') center / cover no-repeat;
     opacity: 0.55;
     mix-blend-mode: soft-light;
     pointer-events: none;
@@ -4411,16 +4411,13 @@ odop-seller-login {
   margin: 0 !important;
   padding: 0 !important;
 
-  transform: none !important;
-  translate: none !important;
-  scale: none !important;
-
   opacity: 1 !important;
   visibility: visible !important;
   transition: none !important;
   animation: none !important;
 
   z-index: 1 !important;
+  transform: none !important;
   overflow: hidden !important;
   border-radius: 28px !important;
 
@@ -4429,7 +4426,6 @@ odop-seller-login {
 }
 
 .auth-shell--unified.is-signup .unified-visual-panel {
-  transform: none !important;
   clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%) !important;
   -webkit-clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%) !important;
 }
@@ -4473,10 +4469,6 @@ odop-seller-login {
   max-height: none !important;
   box-sizing: border-box;
 
-  transform: none !important;
-  translate: none !important;
-  scale: none !important;
-
   opacity: 1 !important;
   visibility: visible !important;
 
@@ -4488,6 +4480,7 @@ odop-seller-login {
   overflow: visible !important;
   background: #faf8f1 !important;
   z-index: 3 !important;
+  transform: none !important;
   transition: none !important;
   animation: none !important;
 }
@@ -4537,33 +4530,6 @@ odop-seller-login {
 .auth-shell--unified .auth-logo img {
   width: 144px !important;
   height: auto !important;
-}
-
-.auth-shell--unified .auth-corner-ornament {
-  position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-  left: auto !important;
-  width: clamp(150px, 30%, 240px) !important;
-  height: auto !important;
-  max-height: 360px;
-  object-fit: contain;
-  object-position: top right;
-  opacity: 0.16;
-  pointer-events: none;
-  transform: scaleX(-1);
-  z-index: 0;
-}
-
-.auth-shell--unified .auth-corner-ornament--signup {
-  right: auto !important;
-  left: 0 !important;
-  object-position: top left;
-  transform: none;
-}
-
-.auth-shell--unified .auth-form-stack {
-  z-index: 1 !important;
 }
 
 @media (max-width: 900px) {
@@ -4621,4 +4587,61 @@ odop-seller-login {
 .unified-auth-panel {
   will-change: transform, opacity;
   backface-visibility: hidden;
+}
+
+/* Golden Konark Chakra & Temple Skyline Decorative Layers */
+.auth-shell--unified .unified-auth-panel {
+  overflow: hidden !important;
+}
+
+.auth-shell--unified .unified-auth-panel > *:not(.auth-deco-chakra):not(.auth-deco-temple) {
+  position: relative;
+  z-index: 2;
+}
+
+.auth-deco-chakra {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(160px, 18vw, 240px);
+  height: auto;
+  opacity: 0.18;
+  transform: scaleX(-1);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  transition: opacity 350ms ease;
+}
+
+.is-signup .auth-deco-chakra {
+  right: auto;
+  left: 0;
+  transform: none;
+}
+
+.auth-deco-temple {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  top: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  opacity: 0.18 !important;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 55%, transparent 100%);
+}
+
+@media (max-width: 900px) {
+  .auth-deco-chakra {
+    width: 130px;
+    opacity: 0.14;
+  }
+
+  .auth-deco-temple {
+    opacity: 0.14 !important;
+  }
 }

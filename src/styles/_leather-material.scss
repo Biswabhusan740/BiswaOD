@@ -1,0 +1,132 @@
+:root {
+  --odop-wine: #581519;
+  --odop-wine-light: #96333a;
+  --odop-wine-dark: #2c0608;
+  --leather-highlight: #fff9ee;
+  --leather-base: #f4e4cc;
+  --leather-mid: #ead5b8;
+  --leather-shadow: #c5a47c;
+  --leather-thread: #b88a50;
+  --leather-thread-light: #e8c898;
+  --text-primary: #1e1210;
+  --text-secondary: #6b4f45;
+  --positive: #2d5a3d;
+  --leather-radius: 26px;
+  --leather-grain: 0.42;
+  --leather-noise: 0.08;
+}
+
+.leather-surface {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  border-radius: var(--leather-radius);
+  border: 1px solid #e5cba8;
+  background:
+    radial-gradient(ellipse at 10% 0%, #fff9eeaa, transparent 65%),
+    linear-gradient(145deg, #fff4e3, #f4e4cc 45%, #ead5b8 100%);
+  box-shadow:
+    0 2px 3px #79502c12,
+    3px 7px 12px #79502c24,
+    6px 14px 26px #79502c14,
+    inset 3px 3px 5px #fff9ee,
+    inset -3px -4px 6px #c5a47c80,
+    inset 0 0 0 5px #fff9ee66;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: url('/assets/textures/ivory-leather.jpg');
+    background-size: 320px 320px;
+    background-repeat: repeat;
+    opacity: var(--leather-grain);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: url('/assets/textures/micro-grain.svg');
+    background-size: 180px 180px;
+    opacity: var(--leather-noise);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+.leather-seam {
+  position: absolute;
+  inset: 9px;
+  border: 1.5px dashed #b88a50;
+  border-radius: calc(var(--leather-radius) - 8px);
+  box-shadow: 0 1px 0 #fff9ee, inset 0 1px 2px #79502c22;
+  pointer-events: none;
+}
+
+.wine-leather {
+  color: #fff4e3;
+  background:
+    radial-gradient(ellipse at 15% 0%, #ffffff18, transparent 65%),
+    linear-gradient(155deg, #96333a, #792622 35%, #581519 75%, #400b0e);
+
+  &::before {
+    background-image: url('/assets/textures/burgundy-leather.jpg');
+    opacity: 0.38;
+    mix-blend-mode: soft-light;
+  }
+}
+
+.leather-soft {
+  --leather-grain: 0.16;
+  --leather-noise: 0.04;
+  box-shadow:
+    0 4px 10px #79502c12,
+    0 8px 18px #79502c10,
+    inset 2px 2px 3px #fff9ee,
+    inset -2px -2px 4px #c5a47c44;
+}
+
+.heritage-emboss {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 80px;
+  height: 80px;
+  background: url('/assets/textures/heritage-emboss.svg') center / contain no-repeat;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.leather-button {
+  position: relative;
+  isolation: isolate;
+  min-height: 40px;
+  padding: 9px 18px;
+  border: 1px solid #b88a5077;
+  border-radius: 30px;
+  color: #fff4e3;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: linear-gradient(155deg, #96333a, #792622 45%, #581519 85%, #400b0e);
+  box-shadow:
+    0 3px 5px #58151930,
+    inset 1px 2px 3px #ffffff25,
+    inset -2px -3px 4px #2c060850;
+  transition: transform 240ms cubic-bezier(.2,.8,.2,1.3), box-shadow 200ms ease;
+
+  &:hover { transform: translateY(-2px); }
+  &:active { transform: scale(0.96); box-shadow: inset 2px 3px 6px #2c060850; }
+}

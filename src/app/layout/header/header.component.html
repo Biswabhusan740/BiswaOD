@@ -15,7 +15,7 @@
   <div class="odop-container odop-navbar-inner">
     <div class="odop-navbar-brand">
       <a class="odop-navbar-logo" routerLink="/" aria-label="ODOP Odisha — Back to landing page" (click)="closeNavigation()">
-        <img src="/images/odop-logo.webp" alt="ODOP Odisha" width="2491" height="1135" />
+        <img src="/images/odop-logo.png" alt="ODOP Odisha" width="2491" height="1135" />
       </a>
       <span class="odop-brand-sep" aria-hidden="true"></span>
       <img
@@ -80,20 +80,33 @@
           (click)="toggleAccountMenu()"
         >
           <lucide-icon [img]="User" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
-          <span>Account</span>
+          <span>{{ authModal.isLoggedIn() ? authModal.userLabel() : 'Account' }}</span>
           <lucide-icon [img]="ChevronDown" [size]="13" aria-hidden="true" />
         </button>
         @if (accountMenuOpen()) {
           <div class="odop-account-dropdown" id="odop-account-menu" aria-label="Account options">
-            <div class="odop-account-welcome">
-              <span>New customer?</span>
-              <button
-                type="button"
-                (click)="openInfo('Customer Sign Up', 'Customer account registration is not available in this preview yet.', $event)"
-              >
-                Sign Up
-              </button>
-            </div>
+            @if (!authModal.isLoggedIn()) {
+              <div class="odop-account-welcome">
+                <span>New customer?</span>
+                <button
+                  type="button"
+                  (click)="accountMenuOpen.set(false); authModal.open()"
+                >
+                  Sign Up
+                </button>
+              </div>
+            } @else {
+              <div class="odop-account-welcome">
+                <span>Signed in as <strong>{{ authModal.userLabel() }}</strong></span>
+                <button
+                  type="button"
+                  style="color: #B42318; font-weight: 600;"
+                  (click)="authModal.logout(); accountMenuOpen.set(false)"
+                >
+                  Logout
+                </button>
+              </div>
+            }
             <div class="odop-account-links">
               <button type="button" (click)="openInfo('My Profile', accountDetail, $event)">
                 <lucide-icon [img]="User" [size]="19" aria-hidden="true" />
@@ -106,13 +119,10 @@
                 <lucide-icon [img]="Star" [size]="19" aria-hidden="true" />
                 <span>ODOP Heritage Circle</span>
               </button>
-              <button
-                type="button"
-                (click)="openInfo('Orders', 'Order history will be available when customer accounts and checkout are connected.', $event)"
-              >
+              <a routerLink="/orders" (click)="closeNavigation()">
                 <lucide-icon [img]="Package" [size]="19" aria-hidden="true" />
                 <span>Orders</span>
-              </button>
+              </a>
               <button type="button" (click)="openInfo('Wishlist', wishlistDetail, $event)">
                 <lucide-icon [img]="Heart" [size]="19" aria-hidden="true" />
                 <span>Wishlist</span>
@@ -171,10 +181,17 @@
         <lucide-icon [img]="Heart" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
         <span>Wishlist</span>
       </button>
-      <button type="button" class="odop-nav-action" (click)="openInfo('Shopping Bag', bagDetail, $event)">
+      <a routerLink="/cart" class="odop-nav-action" style="position: relative;" (click)="closeNavigation()">
         <lucide-icon [img]="ShoppingCart" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
+        @if (cart.totalCount() > 0) {
+          <span
+            style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #850E19; color: #FFFFFF; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; line-height: 1;"
+          >
+            {{ cart.totalCount() }}
+          </span>
+        }
         <span>Bag</span>
-      </button>
+      </a>
     </div>
   </div>
 

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core'
 import { RouterLink } from '@angular/router'
+import { SellerAuthService } from '../seller/authentication/seller-auth.service'
 import {
   ArrowRight, BadgeCheck, BarChart3, BookOpen, Check, ChevronDown,
   Download, FileCheck, FileText, FolderCheck, Globe, MapPin,
@@ -9,7 +10,6 @@ import {
 import { SellerHeaderComponent } from './seller-header/seller-header.component'
 import { SellerMarketplaceComponent } from './components/seller-marketplace/seller-marketplace.component'
 import { FooterComponent } from '../footer/footer.component'
-import { SellerAuthService } from '../seller/authentication/seller-auth.service'
 
 interface JourneyStage {
   id: string
@@ -37,42 +37,42 @@ const BENEFITS = [
   {
     title: 'Wider Market Reach',
     desc: 'Take your craftsmanship beyond your local market and reach customers across India.',
-    image: '/images/seller-advantage/wider-market-reach.webp',
+    image: '/images/seller-advantage/wider-market-reach.jpg',
     alt: 'Odisha artisan preparing finished handloom products for customers',
     objectPosition: 'right center',
   },
   {
     title: 'Verified Seller Identity',
     desc: 'Build customer confidence through verified seller profiles.',
-    image: '/images/seller-advantage/verified-seller-identity.webp',
+    image: '/images/seller-advantage/verified-seller-identity.jpg',
     alt: 'Artisan receiving assistance with seller document verification',
     objectPosition: 'right center',
   },
   {
     title: 'Digital Product Catalogue',
     desc: 'Showcase your products, craftsmanship and your story.',
-    image: '/images/seller-advantage/digital-product-catalogue.webp',
+    image: '/images/seller-advantage/digital-product-catalogue.jpg',
     alt: 'Artisan photographing a handcrafted product for a digital catalogue',
     objectPosition: 'right center',
   },
   {
     title: 'Integrated Logistics',
     desc: 'Manage pickups, shipments and order tracking.',
-    image: '/images/seller-advantage/integrated-logistics.webp',
+    image: '/images/seller-advantage/integrated-logistics.jpg',
     alt: 'Delivery partner collecting packaged products from an Odisha seller',
     objectPosition: 'right center',
   },
   {
     title: 'Transparent Settlements',
     desc: 'Understand your earnings, deductions and settlement status.',
-    image: '/images/seller-advantage/transparent-settlements.webp',
+    image: '/images/seller-advantage/transparent-settlements.jpg',
     alt: 'Seller reviewing payment information on a smartphone',
     objectPosition: 'right center',
   },
   {
     title: 'Dedicated Seller Support',
     desc: 'Get seller guidance in Odia and English.',
-    image: '/images/seller-advantage/dedicated-seller-support.webp',
+    image: '/images/seller-advantage/dedicated-seller-support.jpg',
     alt: 'Support executive wearing an Odisha handloom saree assisting a seller',
     objectPosition: 'right center',
   },
@@ -92,7 +92,7 @@ const ELIGIBILITY_CATEGORIES: EligibilityCategory[] = [
     label: 'Individual Artisan',
     summary: 'Skilled craftspeople working in Pattachitra, Dhokra, terracotta, palm leaf, stone or wood.',
     requirements: 'Artisan certificate where applicable, identity verification, and craft origin details.',
-    image: '/images/seller-advantage/digital-product-catalogue.webp',
+    image: '/images/seller-advantage/digital-product-catalogue.jpg',
     imageAlt: 'Odisha artisan crafting traditional handloom and heritage work',
   },
   {
@@ -100,7 +100,7 @@ const ELIGIBILITY_CATEGORIES: EligibilityCategory[] = [
     label: 'Self-Help Group',
     summary: 'Women-led and community Self-Help Groups producing handloom and handicraft goods.',
     requirements: 'SHG registration details, authorised signatory verification, and group bank account.',
-    image: '/images/artisan-stage-weaving.webp',
+    image: '/images/artisan-stage-weaving.jpg',
     imageAlt: 'Community weavers working together in Odisha',
   },
   {
@@ -124,7 +124,7 @@ const ELIGIBILITY_CATEGORIES: EligibilityCategory[] = [
     label: 'MSME',
     summary: 'Micro, small and medium enterprises manufacturing authentic Odisha craft products.',
     requirements: 'Udyam or MSME registration, PAN, GSTIN where applicable, and business bank account.',
-    image: '/images/artisan-stage-weaving.webp',
+    image: '/images/artisan-stage-weaving.jpg',
     imageAlt: 'Odisha textile and handicraft enterprise',
   },
   {
@@ -132,7 +132,7 @@ const ELIGIBILITY_CATEGORIES: EligibilityCategory[] = [
     label: 'Other Eligible Entity',
     summary: 'Other organisations and craft entities eligible under approved ODOP seller policy.',
     requirements: 'Supporting entity documentation subject to departmental verification and policy guidelines.',
-    image: '/images/seller-advantage/digital-product-catalogue.webp',
+    image: '/images/seller-advantage/digital-product-catalogue.jpg',
     imageAlt: 'Authentic Odisha craftsperson',
   },
 ]
@@ -144,7 +144,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     nav: '01 — Register & Get Verified',
     title: 'Create and verify your seller account',
     description: 'Register with your mobile number and email address, select your seller category, and submit applicable identity, craft and banking details for KYC review.',
-    image: '/images/seller-advantage/digital-product-catalogue.webp',
+    image: '/images/seller-advantage/digital-product-catalogue.jpg',
     imageAlt: 'Artisan completing seller registration and verification',
     steps: [
       'Verify your mobile number and email through OTP',
@@ -195,7 +195,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     nav: '04 — Pack & Ship',
     title: 'Generate labels and schedule pickup',
     description: 'Prepare packages with system-generated invoices, packing slips and AWB numbers. Schedule pickups and track shipments until delivery confirmation.',
-    image: '/images/artisan-stage-weaving.webp',
+    image: '/images/artisan-stage-weaving.jpg',
     imageAlt: 'Handwoven textile prepared for careful packing and dispatch',
     steps: [
       'Generate invoice, packing slip and shipping label with AWB number',
@@ -211,7 +211,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     nav: '05 — Receive Your Earnings',
     title: 'Transparent earnings and settlements',
     description: 'View order-wise earnings with clear breakdowns of applicable platform charges, shipping, taxes and refund adjustments before payout to your bank or UPI.',
-    image: '/images/seller-advantage/digital-product-catalogue.webp',
+    image: '/images/seller-advantage/digital-product-catalogue.jpg',
     imageAlt: 'Seller reviewing transparent earnings and settlement records',
     steps: [
       'Review order-wise earnings and applicable deductions',
@@ -259,7 +259,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     nav: '08 — Training & Support',
     title: 'Onboarding guidance and seller support',
     description: 'Access your onboarding checklist, digital selling guides in Odia and English, assisted registration support, and dedicated seller issue resolution.',
-    image: '/images/artisan-stage-weaving.webp',
+    image: '/images/artisan-stage-weaving.jpg',
     imageAlt: 'Odisha artisans participating in digital commerce training',
     steps: [
       'Follow the guided seller onboarding checklist and training modules',
@@ -312,12 +312,12 @@ const DOCUMENT_GROUPS = [
 const SELL_CATEGORIES = [
   { name: 'Sambalpuri Sarees', route: '/sarees', query: { type: 'sambalpuri' }, image: '/images/weaver.webp' },
   { name: 'Bomkai & Berhampuri Patta', route: '/sarees', query: { type: 'bomkai' }, image: '/images/loom-hero.webp' },
-  { name: 'Kotpad & Khandua Textiles', route: '/sarees', query: { type: 'kotpad' }, image: '/images/artisan-stage-weaving.webp' },
-  { name: 'Pattachitra & Tribal Art', route: '/handicrafts', query: { type: 'pattachitra' }, image: '/images/artisan-stage-creation.webp' },
+  { name: 'Kotpad & Khandua Textiles', route: '/sarees', query: { type: 'kotpad' }, image: '/images/artisan-stage-weaving.jpg' },
+  { name: 'Pattachitra & Tribal Art', route: '/handicrafts', query: { type: 'pattachitra' }, image: '/images/artisan-stage-creation.jpg' },
   { name: 'Dhokra & Metal Crafts', route: '/handicrafts', query: { type: 'dhokra' }, image: '/images/loom-hero.webp' },
   { name: 'Terracotta, Stone & Wood', route: '/handicrafts', query: { type: 'terracotta' }, image: '/images/weaver.webp' },
-  { name: 'Jewellery & Silver Filigree', route: '/jewellery', query: {}, image: '/images/artisan-stage-creation.webp' },
-  { name: 'Home Furnishings', route: '/home-living', query: {}, image: '/images/artisan-stage-weaving.webp' },
+  { name: 'Jewellery & Silver Filigree', route: '/jewellery', query: {}, image: '/images/artisan-stage-creation.jpg' },
+  { name: 'Home Furnishings', route: '/home-living', query: {}, image: '/images/artisan-stage-weaving.jpg' },
 ]
 
 const FAQS = [
@@ -361,24 +361,16 @@ const FAQS = [
         <div class="sp-container">
           <section class="sp-hero" aria-labelledby="sp-hero-heading">
             <div class="sp-hero-scenery" aria-hidden="true">
-              <img
-                src="/images/seller-hero-scenery.webp"
-                alt=""
-                width="1344"
-                height="756"
-                decoding="async"
-                fetchpriority="low"
-              />
+              <img src="/images/seller-hero-scenery.jpg" alt="" />
             </div>
             <div class="sp-hero-scrim" aria-hidden="true"></div>
 
             <div class="sp-hero-visual" aria-hidden="true">
               <img
-                src="/images/seller-hero-artisans.webp"
+                src="/images/seller-hero-artisans.png"
                 alt="Odisha weavers and artisans showcasing handloom sarees, terracotta, wood carving and bamboo crafts"
-                width="1024"
-                height="512"
-                decoding="async"
+                width="1200"
+                height="620"
                 fetchpriority="high"
               />
             </div>
@@ -394,6 +386,7 @@ const FAQS = [
                 <p class="sp-hero-desc">
                   ODOP is here for you — helping your creativity reach more homes and your dreams grow beyond boundaries.
                 </p>
+
               </div>
             </div>
           </section>
@@ -402,8 +395,8 @@ const FAQS = [
 
       <!-- SECTION 02: THE ODOP SELLER ADVANTAGE -->
       <section id="why-odop" class="sp-advantage-section" aria-labelledby="sp-advantage-heading">
-        <img class="sp-adv-decor sp-adv-decor--chakra" src="/images/district-specialities/heritage-chakra.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        <img class="sp-adv-decor sp-adv-decor--heritage" src="/images/seller-advantage/odisha-heritage-artwork.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <img class="sp-adv-decor sp-adv-decor--chakra" src="/images/district-specialities/heritage-chakra.png" alt="" aria-hidden="true" loading="lazy" />
+        <img class="sp-adv-decor sp-adv-decor--heritage" src="/images/seller-advantage/odisha-heritage-artwork.jpg" alt="" aria-hidden="true" loading="lazy" />
         <img class="sp-adv-decor sp-adv-decor--bottom" src="/images/seller-advantage/bottom-heritage-border.svg" alt="" aria-hidden="true" loading="lazy" />
 
         <div class="sp-container sp-adv-container">
@@ -425,7 +418,6 @@ const FAQS = [
                     [alt]="b.alt"
                     [style.object-position]="b.objectPosition"
                     loading="lazy"
-                    decoding="async"
                   />
                 </div>
                 <div class="seller-benefit-card__content">
@@ -451,10 +443,9 @@ const FAQS = [
               <div class="sp-rc-video-frame" role="region" aria-label="Seller Registration Guide">
                 <img
                   class="sp-rc-video-bg"
-                  src="/images/artisan-stage-weaving.webp"
+                  src="/images/artisan-stage-weaving.jpg"
                   alt="Odisha artisan preparing for ODOP seller registration"
                   loading="lazy"
-                  decoding="async"
                 />
                 <div class="sp-rc-video-center">
                   <button type="button" class="sp-rc-play-btn" aria-label="Play Seller Registration Guide">
@@ -473,10 +464,9 @@ const FAQS = [
               <div class="sp-rc-docs-body">
                 <img
                   class="sp-rc-doc-mockup-img"
-                  src="/images/odop-checklist-mockup.webp"
+                  src="/images/odop-checklist-mockup.png"
                   alt="ODOP Seller Registration Checklist document preview"
                   loading="lazy"
-                  decoding="async"
                 />
 
                 <div class="sp-rc-doc-info">
@@ -622,7 +612,7 @@ const FAQS = [
                   <!-- Dashboard Header -->
                   <div class="sp-ws-app-header">
                     <div class="sp-ws-app-brand">
-                      <img src="/images/odop-logo.webp" alt="ODOP Odisha" />
+                      <img src="/images/odop-logo.png" alt="ODOP Odisha" />
                       <span>Seller Workspace</span>
                     </div>
                     <div class="sp-ws-app-user">
@@ -756,7 +746,7 @@ const FAQS = [
             <div class="sp-ws-phone" aria-hidden="true">
               <div class="sp-ws-phone-screen">
                 <div class="sp-ws-phone-header">
-                  <img src="/images/odop-logo.webp" alt="" />
+                  <img src="/images/odop-logo.png" alt="" />
                   <div>
                     <strong>Maa Handloom</strong>
                     <span>Verified Seller</span>
