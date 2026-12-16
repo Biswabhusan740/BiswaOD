@@ -13,7 +13,6 @@ import { ProductShowcaseComponent } from './sections/product-showcase/product-sh
 import { RecentlyViewedComponent } from './sections/recently-viewed/recently-viewed.component'
 import { RecommendedProductsComponent } from './sections/recommended-products/recommended-products.component'
 import { SambalpuriEditorialComponent } from './sections/sambalpuri-editorial/sambalpuri-editorial.component'
-import { SellerCtaComponent } from './sections/seller-cta/seller-cta.component'
 import { ShopByBudgetComponent } from './sections/shop-by-budget/shop-by-budget.component'
 import { TestimonialsComponent } from './sections/testimonials/testimonials.component'
 import { TrustStripComponent } from './sections/trust-strip/trust-strip.component'
@@ -37,7 +36,6 @@ import template from './home-page.component.html?raw'
     RecentlyViewedComponent,
     RecommendedProductsComponent,
     SambalpuriEditorialComponent,
-    SellerCtaComponent,
     ShopByBudgetComponent,
     TestimonialsComponent,
     TrustStripComponent,

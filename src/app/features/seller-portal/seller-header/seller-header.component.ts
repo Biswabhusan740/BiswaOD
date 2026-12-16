@@ -103,7 +103,7 @@ const SELLER_NAV_MENUS: SellerNavDropdown[] = [
 
         <div class="sp-header-actions">
           <a class="sp-login-btn" routerLink="/seller/login">Seller Login</a>
-          <a class="sp-start-btn" routerLink="/seller/register">Start Selling</a>
+          <a class="sp-start-btn" routerLink="/seller/dashboard">Start Selling</a>
         </div>
 
         <button
@@ -126,7 +126,7 @@ const SELLER_NAV_MENUS: SellerNavDropdown[] = [
           <a class="sp-mobile-link" routerLink="/become-a-seller" fragment="faq" (click)="mobileOpen.set(false)">Learn</a>
           <div class="sp-mobile-actions">
             <a class="sp-login-btn sp-login-btn--full" routerLink="/seller/login" (click)="mobileOpen.set(false)">Seller Login</a>
-            <a class="sp-start-btn sp-start-btn--full" routerLink="/seller/register" (click)="mobileOpen.set(false)">Start Selling</a>
+            <a class="sp-start-btn sp-start-btn--full" routerLink="/seller/dashboard" (click)="mobileOpen.set(false)">Start Selling</a>
             <a class="sp-mobile-back" routerLink="/" (click)="mobileOpen.set(false)">← Back to Marketplace</a>
           </div>
         </nav>

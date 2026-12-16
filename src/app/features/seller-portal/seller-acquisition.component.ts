@@ -790,7 +790,7 @@ const FAQS = [
           <h2 id="sp-conv-heading">Let Your Craft <em>Reach Further.</em></h2>
           <p>Begin your seller journey and bring Odisha’s craftsmanship to a wider marketplace.</p>
           <div class="sp-conversion-actions">
-            <a class="sp-btn-primary sp-btn-primary--lg" routerLink="/seller/register">
+            <a class="sp-btn-primary sp-btn-primary--lg" routerLink="/seller/dashboard">
               <span>Start Selling</span>
               <lucide-icon [img]="ArrowRight" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
             </a>

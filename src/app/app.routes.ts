@@ -53,6 +53,11 @@ export const APP_ROUTES: Routes = [
 
       // Primary Navigation routes
       { path: 'men', loadComponent: loadProductListingPage },
+      {
+        path: 'women/sarees',
+        loadComponent: loadProductListingPage,
+        data: { category: 'clothing', subcategory: 'handloom-sarees' },
+      },
       { path: 'women', loadComponent: loadProductListingPage },
       { path: 'sarees', loadComponent: loadProductListingPage },
       { path: 'handicrafts', loadComponent: loadProductListingPage },

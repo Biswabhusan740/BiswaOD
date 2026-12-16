@@ -36,6 +36,7 @@ export class ProductListingService {
     const f = this._state().filters
     const sort = this._state().sort
     const category = this._categorySlug()
+    const searchQuery = this._searchQuery().trim().toLowerCase()
 
     let products = PLP_CATALOG.filter(p => {
       // Category filter from route
@@ -89,6 +90,29 @@ export class ProductListingService {
       // Occasion
       if (f.occasions.length > 0 && p.occasion && !f.occasions.includes(p.occasion)) return false
 
+      if (searchQuery) {
+        const searchableText = [
+          p.title,
+          p.category,
+          p.subcategory,
+          p.district,
+          p.sellerName,
+          p.material,
+          p.craft,
+          p.colour,
+          p.occasion,
+          p.pattern,
+          p.fabric,
+          p.description,
+          ...p.tags,
+          p.giVerified ? 'GI tagged' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase()
+        if (!searchQuery.split(/\s+/).every(term => searchableText.includes(term))) return false
+      }
+
       return true
     })
 
@@ -134,10 +158,17 @@ export class ProductListingService {
   // ── Route context ─────────────────────────────────────────────────────────
   private readonly _categorySlug = signal('')
   private readonly _subcategorySlug = signal('')
+  private readonly _searchQuery = signal('')
 
   setRouteContext(category: string, subcategory: string): void {
     this._categorySlug.set(category)
     this._subcategorySlug.set(subcategory)
+    this._searchQuery.set('')
+    this.resetPage()
+  }
+
+  setSearchQuery(query: string): void {
+    this._searchQuery.set(query.trim())
     this.resetPage()
   }
 
@@ -156,6 +187,7 @@ export class ProductListingService {
 
   clearFilters(): void {
     this._state.update(s => ({ ...s, filters: { ...EMPTY_FILTERS }, page: 1 }))
+    this._searchQuery.set('')
   }
 
   setSort(sort: SortOption): void {

@@ -16,8 +16,8 @@ import { ArrowRight, LucideAngularModule, Store, Globe2, ClipboardList, Landmark
               Bring your craftsmanship to a wider audience. Join ODOP Odisha and connect your products with customers across India.
             </p>
             <div class="odop-seller-intro-actions">
-              <a class="odop-gold-btn" routerLink="/seller/register">
-                Become a Seller
+              <a class="odop-gold-btn" routerLink="/seller/dashboard">
+                Start Selling
                 <lucide-icon [img]="ArrowRight" [size]="16" aria-hidden="true" />
               </a>
               <a class="odop-outline-light-btn" href="#how-it-works">Learn How It Works</a>
@@ -63,8 +63,8 @@ import { ArrowRight, LucideAngularModule, Store, Globe2, ClipboardList, Landmark
           <p class="odop-seller-preview-note">
             Seller registration is in preview. Verification, OTP and settlement services will be available when onboarding opens.
           </p>
-          <a class="odop-gold-btn" routerLink="/seller/register">
-            Start Seller Registration
+          <a class="odop-gold-btn" routerLink="/seller/dashboard">
+            Start Selling
             <lucide-icon [img]="ArrowRight" [size]="16" aria-hidden="true" />
           </a>
         </div>

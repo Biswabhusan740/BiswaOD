@@ -5,6 +5,7 @@
 @use 'seller-portal';
 @use 'application-tracker';
 @use 'seller-auth';
+@use 'neumorphic-dashboard';
 
 @layer base {
   html { scroll-behavior: smooth; }

@@ -16,6 +16,7 @@ import { ProductQuickViewComponent } from './components/product-quick-view/produ
 import { PaginationComponent } from './components/pagination/pagination.component'
 import { EmptyStateComponent } from './components/empty-state/empty-state.component'
 import { MobileFilterSheetComponent } from './components/mobile-filter-sheet/mobile-filter-sheet.component'
+import { combineLatest } from 'rxjs'
 
 @Component({
   selector: 'odop-product-listing-page',
@@ -43,15 +44,47 @@ import { MobileFilterSheetComponent } from './components/mobile-filter-sheet/mob
         <odop-plp-breadcrumb [crumbs]="breadcrumbs()" />
       </div>
 
-      <!-- Category Hero Banner -->
-      <odop-category-banner [banner]="banner()" />
-
-      <!-- Subcategory Navigation -->
-      @if (subcategories().length > 0) {
-        <div class="plp-subcategory-wrap odop-container">
-          <odop-subcategory-navigation [subcategories]="subcategories()" />
+      <!-- Saree Category Selector Strip -->
+      <section class="plp-cat-strip-wrap odop-container" aria-label="Saree categories">
+        <div class="plp-cat-strip">
+          @for (cat of sareeCategories; track cat.label) {
+            <button
+              type="button"
+              class="plp-cat-pill"
+              [class.is-active]="selectedSareeCat() === cat.label"
+              (click)="selectSareeCategory(cat.label)">
+              <img [src]="cat.image" [alt]="cat.label" class="plp-cat-thumb" />
+              <span class="plp-cat-label">{{ cat.label }}</span>
+            </button>
+          }
         </div>
-      }
+      </section>
+
+      <!-- Promotional Offer Showcase (Auto-Scrolling Glossy Carousel) -->
+      <section class="plp-promo-wrap odop-container" aria-label="Featured saree offers">
+        <div class="plp-promo-viewport">
+          <div class="plp-promo-track">
+            @for (pass of [0, 1]; track pass) {
+              @for (b of promoBanners; track b.badge + pass) {
+                <div class="plp-promo-banner" [class]="b.theme">
+                  <div class="plp-promo-copy">
+                    <span class="plp-promo-badge">{{ b.badge }}</span>
+                    <h2 class="plp-promo-title">{{ b.title }}</h2>
+                    <p class="plp-promo-sub">{{ b.sub }}</p>
+                  </div>
+                  <img [src]="b.image" [alt]="b.title" class="plp-promo-img" />
+                </div>
+              }
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-Width Catalogue Toolbar -->
+      <div class="plp-toolbar-wrap odop-container">
+        <odop-listing-toolbar />
+        <odop-applied-filters />
+      </div>
 
       <!-- Main layout: sidebar + products -->
       <div class="plp-layout odop-container">
@@ -65,28 +98,6 @@ import { MobileFilterSheetComponent } from './components/mobile-filter-sheet/mob
 
         <!-- Right: products column -->
         <div class="plp-products-col" [class.sidebar-collapsed]="!svc.sidebarOpen()">
-
-          <!-- Toolbar -->
-          <odop-listing-toolbar />
-
-          <!-- Applied filter chips -->
-          <odop-applied-filters />
-
-          <!-- Product count range info -->
-          @if (svc.totalCount() > 0) {
-            <div class="plp-results-header">
-              <button
-                type="button"
-                class="plp-sidebar-toggle-btn"
-                [attr.aria-expanded]="svc.sidebarOpen()"
-                [attr.aria-label]="svc.sidebarOpen() ? 'Hide filters' : 'Show filters'"
-                (click)="svc.toggleSidebar()"
-              >
-                <lucide-icon [img]="SlidersHorizontal" [size]="16" [strokeWidth]="1.75" aria-hidden="true" />
-                <span>{{ svc.sidebarOpen() ? 'Hide Filters' : 'Show Filters' }}</span>
-              </button>
-            </div>
-          }
 
           <!-- Product Grid -->
           @if (svc.totalCount() > 0) {
@@ -163,6 +174,32 @@ import { MobileFilterSheetComponent } from './components/mobile-filter-sheet/mob
 })
 export class ProductListingPageComponent {
   readonly svc = inject(ProductListingService)
+
+  readonly selectedSareeCat = signal('All Sarees')
+  readonly sareeCategories = [
+    { label: 'All Sarees', image: '/images/ikat.webp' },
+    { label: 'Sambalpuri', image: '/images/artisan-stage-weaving.jpg' },
+    { label: 'Bomkai', image: '/images/artisan-stage-creation.jpg' },
+    { label: 'Berhampuri Patta', image: '/images/pattachitra.webp' },
+    { label: 'Khandua', image: '/images/artisan-stage-thread.jpg' },
+    { label: 'Kotpad', image: '/images/ikat.webp' },
+    { label: 'Pasapalli', image: '/images/artisan-stage-weaving.jpg' },
+    { label: 'Ikat', image: '/images/ikat.webp' },
+  ]
+
+  readonly promoBanners = [
+    { badge: 'ODOP FESTIVE SALE', title: 'Sarees Special', sub: 'Min. 30% Off', image: '/images/ikat.webp', theme: 'plp-promo-banner--indigo' },
+    { badge: 'ODOP MEGA SALE', title: 'Flat 25% Off', sub: 'On GI-Tagged Sarees', image: '/images/artisan-stage-weaving.jpg', theme: 'plp-promo-banner--plum' },
+    { badge: 'ODOP SEASON OFFER', title: 'Up to 40% Off', sub: 'On Traditional Silk Sarees', image: '/images/pattachitra.webp', theme: 'plp-promo-banner--emerald' },
+    { badge: 'HANDLOOM HERITAGE', title: 'Sambalpuri Ikat', sub: 'Authentic Master Weaves', image: '/images/ikat.webp', theme: 'plp-promo-banner--burgundy' },
+    { badge: 'ARTISAN DIRECT', title: 'Bomkai & Kotpad', sub: 'Extra 15% Festive Savings', image: '/images/artisan-stage-creation.jpg', theme: 'plp-promo-banner--bronze' },
+    { badge: 'SILK SPECIAL', title: 'Khandua & Berhampuri', sub: 'Pure Mulberry Silk Drapes', image: '/images/artisan-stage-thread.jpg', theme: 'plp-promo-banner--royal' },
+  ]
+
+  selectSareeCategory(label: string): void {
+    this.selectedSareeCat.set(label)
+    this.svc.setSearchQuery(label === 'All Sarees' ? '' : label)
+  }
   private readonly route = inject(ActivatedRoute)
   private readonly destroyRef = inject(DestroyRef)
 
@@ -210,13 +247,15 @@ export class ProductListingPageComponent {
   })
 
   constructor() {
-    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
-      const category = params.get('category') ?? 'all'
-      const subcategory = params.get('subcategory') ?? ''
-      this._category.set(category)
-      this._subcategory.set(subcategory)
-      this.svc.setRouteContext(category, subcategory)
-    })
+    combineLatest([this.route.paramMap, this.route.data])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(([params, data]) => {
+        const category = params.get('category') ?? data['category'] ?? 'all'
+        const subcategory = params.get('subcategory') ?? data['subcategory'] ?? ''
+        this._category.set(category)
+        this._subcategory.set(subcategory)
+        this.svc.setRouteContext(category, subcategory)
+      })
   }
 
   openQuickView(product: PlpProduct) {

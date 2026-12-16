@@ -39,6 +39,19 @@ const SORT_OPTIONS: { value: SortOption; label: string }[] = [
         </p>
       </div>
 
+      <!-- Center: quick filter pills -->
+      <div class="plp-toolbar-pills" role="group" aria-label="Quick filters">
+        @for (pill of quickPills; track pill) {
+          <button
+            type="button"
+            class="plp-quick-pill"
+            [class.is-active]="activeQuickPill === pill"
+            (click)="selectQuickPill(pill)">
+            {{ pill }}
+          </button>
+        }
+      </div>
+
       <!-- Right: sort + view toggle -->
       <div class="plp-toolbar-right">
         <!-- Mobile sort button -->
@@ -98,6 +111,20 @@ const SORT_OPTIONS: { value: SortOption; label: string }[] = [
 export class ListingToolbarComponent {
   readonly svc = inject(ProductListingService)
   readonly sortOptions = SORT_OPTIONS
+  readonly quickPills = ['All Sarees', 'Under ₹999', 'Pure Silk', 'Handwoven', 'GI Tagged']
+  activeQuickPill = 'All Sarees'
+
+  selectQuickPill(pill: string): void {
+    this.activeQuickPill = pill
+    this.svc.clearFilters()
+    if (pill === 'Under ₹999') {
+      this.svc.setFilter('priceMax', 999)
+    } else if (pill === 'GI Tagged') {
+      this.svc.setFilter('giVerified', true)
+    } else if (pill !== 'All Sarees') {
+      this.svc.setSearchQuery(pill)
+    }
+  }
   readonly SlidersHorizontal = SlidersHorizontal
   readonly Grid3x3 = Grid3x3
   readonly AlignJustify = AlignJustify

@@ -102,6 +102,17 @@ const REG_STEPS = ['Stakeholder', 'Applicant', 'Verification', 'Business', 'Docu
         <!-- Persistent Authentication Panel -->
         <section #authPanel class="unified-auth-panel" aria-labelledby="unified-auth-heading">
           <img
+            class="auth-corner-ornament"
+            [class.auth-corner-ornament--signup]="authMode() === 'signup'"
+            src="/images/heritage/seller-auth-ornament.webp"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            fetchpriority="low"
+            decoding="async"
+          />
+
+          <img
             class="heritage-watermark"
             src="/images/artisan-temple-sketch.webp"
             alt=""
